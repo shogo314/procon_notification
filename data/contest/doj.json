@@ -430,5 +430,23 @@
     "start": "2027-01-02T04:00:00+00:00",
     "end": "2027-01-02T09:00:00+00:00",
     "duration": 18000
+  },
+  "bcd19": {
+    "resource": "doj.kr",
+    "id": "bcd19",
+    "event": "DOJ Beginner Contest 19",
+    "href": "https://doj.kr/ja/contests/bcd19",
+    "start": "2026-11-29T01:00:00+00:00",
+    "end": "2026-12-06T01:00:00+00:00",
+    "duration": 6000
+  },
+  "kpsc2026-open": {
+    "resource": "doj.kr",
+    "id": "kpsc2026-open",
+    "event": "2026 KPSC Autumn Algorithm Challenge Open Contest",
+    "href": "https://doj.kr/ja/contests/kpsc2026-open",
+    "start": "2026-11-28T09:00:00+00:00",
+    "end": "2026-11-28T12:00:00+00:00",
+    "duration": 10800
   }
 }

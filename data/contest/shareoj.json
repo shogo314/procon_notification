@@ -88,5 +88,14 @@
     "start": "3999-12-31T15:00:00+00:00",
     "end": "3999-12-31T17:00:00+00:00",
     "duration": 7200
+  },
+  "107234b8-535a-4039-be28-a544f19e1d2d": {
+    "resource": "share-oj.net",
+    "id": "107234b8-535a-4039-be28-a544f19e1d2d",
+    "event": "第２回 manuo杯 Programming Contest ~冬至コンテスト~",
+    "href": "https://www.share-oj.net/contests/107234b8-535a-4039-be28-a544f19e1d2d",
+    "start": "2026-12-21T12:00:00+00:00",
+    "end": "2026-12-21T14:00:00+00:00",
+    "duration": 7200
   }
 }
