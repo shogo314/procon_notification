@@ -2846,10 +2846,28 @@
   "376524": {
     "resource": "luogu.com.cn",
     "id": "376524",
-    "event": "NOIP 2026 自测（民间数据）",
+    "event": "NOIP 2026 自测（官方数据）",
     "href": "https://www.luogu.com.cn/contest/376524",
     "start": "2026-11-28T05:30:00+00:00",
-    "end": "2026-12-05T05:30:00+00:00",
-    "duration": 604800
+    "end": "2026-12-10T05:30:00+00:00",
+    "duration": 1036800
+  },
+  "363450": {
+    "resource": "luogu.com.cn",
+    "id": "363450",
+    "event": "Math×Girl³ Goodbye 2026!",
+    "href": "https://www.luogu.com.cn/contest/363450",
+    "start": "2026-12-31T04:00:00+00:00",
+    "end": "2027-01-05T14:00:00+00:00",
+    "duration": 468000
+  },
+  "301310": {
+    "resource": "luogu.com.cn",
+    "id": "301310",
+    "event": "【LGR-321-Div.2】洛谷 12 月月赛 II & ICerOI R2",
+    "href": "https://www.luogu.com.cn/contest/301310",
+    "start": "2026-12-12T06:00:00+00:00",
+    "end": "2026-12-12T11:00:00+00:00",
+    "duration": 18000
   }
 }

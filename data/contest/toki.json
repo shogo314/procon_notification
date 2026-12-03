@@ -34,5 +34,14 @@
     "start": "2026-11-29T03:35:00+00:00",
     "end": "2026-11-29T05:35:00+00:00",
     "duration": 7200
+  },
+  "arkavidia-11-cp-penyisihan-mirror": {
+    "resource": "tlx.toki.id",
+    "id": "arkavidia-11-cp-penyisihan-mirror",
+    "event": "Arkavidia 11.0 Qualification Round Mirror (Unrated)",
+    "href": "https://tlx.toki.id/contests/arkavidia-11-cp-penyisihan-mirror",
+    "start": "2026-12-06T07:05:00+00:00",
+    "end": "2026-12-06T09:05:00+00:00",
+    "duration": 7200
   }
 }

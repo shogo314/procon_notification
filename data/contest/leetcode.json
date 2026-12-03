@@ -979,5 +979,23 @@
     "start": "2026-12-06T02:30:00+00:00",
     "end": "2026-12-06T04:00:00+00:00",
     "duration": 5400
+  },
+  "biweekly-contest-198": {
+    "resource": "leetcode.com",
+    "id": "biweekly-contest-198",
+    "event": "Biweekly Contest 198",
+    "href": "https://leetcode.com/contest/biweekly-contest-198",
+    "start": "2026-12-19T14:30:00+00:00",
+    "end": "2026-12-19T16:00:00+00:00",
+    "duration": 5400
+  },
+  "weekly-contest-532": {
+    "resource": "leetcode.com",
+    "id": "weekly-contest-532",
+    "event": "Weekly Contest 532",
+    "href": "https://leetcode.com/contest/weekly-contest-532",
+    "start": "2026-12-13T02:30:00+00:00",
+    "end": "2026-12-13T04:00:00+00:00",
+    "duration": 5400
   }
 }

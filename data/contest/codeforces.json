@@ -1447,5 +1447,14 @@
     "start": "2026-11-27T14:35:00+00:00",
     "end": "2026-11-27T16:50:00+00:00",
     "duration": 8100
+  },
+  "2294": {
+    "resource": "codeforces.com",
+    "id": "2294",
+    "event": "Codeforces Round 1139 (Div. 2)",
+    "href": "https://codeforces.com/contests/2294",
+    "start": "2026-12-05T14:35:00+00:00",
+    "end": "2026-12-05T16:35:00+00:00",
+    "duration": 7200
   }
 }

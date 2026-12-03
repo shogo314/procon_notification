@@ -97,5 +97,14 @@
     "start": "2026-12-21T12:00:00+00:00",
     "end": "2026-12-21T14:00:00+00:00",
     "duration": 7200
+  },
+  "5c589722-e636-4f1b-a298-a13b88784258": {
+    "resource": "share-oj.net",
+    "id": "5c589722-e636-4f1b-a298-a13b88784258",
+    "event": "XiangXiang Programming Contest 2026",
+    "href": "https://www.share-oj.net/contests/5c589722-e636-4f1b-a298-a13b88784258",
+    "start": "2026-12-19T12:00:00+00:00",
+    "end": "2026-12-19T14:00:00+00:00",
+    "duration": 7200
   }
 }
