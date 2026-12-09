@@ -481,8 +481,53 @@
     "id": "physics-heu-1",
     "event": "physics0523's Heuristic Lab. #1",
     "href": "https://doj.kr/ja/contests/physics-heu-1",
-    "start": "2043-10-30T15:00:00+00:00",
-    "end": "2047-12-30T15:00:00+00:00",
+    "start": "2026-12-09T01:00:00+00:00",
+    "end": "2026-12-16T01:00:00+00:00",
     "duration": 14400
+  },
+  "dsc4": {
+    "resource": "doj.kr",
+    "id": "dsc4",
+    "event": "DOJ Starter Contest 4",
+    "href": "https://doj.kr/ja/contests/dsc4",
+    "start": "2026-12-09T01:00:00+00:00",
+    "end": "2026-12-16T01:00:00+00:00",
+    "duration": 3600
+  },
+  "dc11": {
+    "resource": "doj.kr",
+    "id": "dc11",
+    "event": "DOJ Contest 11 (Based on 2026 KAIST RUN Winter Contest)",
+    "href": "https://doj.kr/ja/contests/dc11",
+    "start": "2026-12-06T01:00:00+00:00",
+    "end": "2026-12-13T01:00:00+00:00",
+    "duration": 14400
+  },
+  "bcd20": {
+    "resource": "doj.kr",
+    "id": "bcd20",
+    "event": "DOJ Beginner Contest 20",
+    "href": "https://doj.kr/ja/contests/bcd20",
+    "start": "2026-12-06T01:00:00+00:00",
+    "end": "2026-12-13T01:00:00+00:00",
+    "duration": 6000
+  },
+  "munhaegi-open-contest-day-1": {
+    "resource": "doj.kr",
+    "id": "munhaegi-open-contest-day-1",
+    "event": "문해기 Open Contest Day 1",
+    "href": "https://doj.kr/ja/contests/munhaegi-open-contest-day-1",
+    "start": "2026-12-11T08:00:00+00:00",
+    "end": "2026-12-18T08:00:00+00:00",
+    "duration": 10800
+  },
+  "munhaegi-open-contest-day-2": {
+    "resource": "doj.kr",
+    "id": "munhaegi-open-contest-day-2",
+    "event": "문해기 Open Contest Day 2",
+    "href": "https://doj.kr/ja/contests/munhaegi-open-contest-day-2",
+    "start": "2026-12-18T08:00:00+00:00",
+    "end": "2026-12-25T08:00:00+00:00",
+    "duration": 10800
   }
 }

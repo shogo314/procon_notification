@@ -1771,5 +1771,14 @@
     "start": "2026-12-18T11:00:00+00:00",
     "end": "2026-12-18T13:00:00+00:00",
     "duration": 7200
+  },
+  "145627": {
+    "resource": "ac.nowcoder.com",
+    "id": "145627",
+    "event": "牛客周赛 Round 175",
+    "href": "https://ac.nowcoder.com/acm/contest/145627",
+    "start": "2026-12-20T11:00:00+00:00",
+    "end": "2026-12-20T13:00:00+00:00",
+    "duration": 7200
   }
 }

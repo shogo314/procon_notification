@@ -25,5 +25,14 @@
     "start": "2026-11-15T07:00:00+00:00",
     "end": "2026-11-15T09:30:00+00:00",
     "duration": 9000
+  },
+  "QEC001": {
+    "resource": "qcoder.jp",
+    "id": "QEC001",
+    "event": "QCoder Educational Contest 001",
+    "href": "https://www.qcoder.jp/contests/QEC001",
+    "start": "2026-12-11T04:50:00+00:00",
+    "end": "2026-12-11T06:30:00+00:00",
+    "duration": 6000
   }
 }

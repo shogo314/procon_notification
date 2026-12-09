@@ -2869,5 +2869,41 @@
     "start": "2026-12-12T06:00:00+00:00",
     "end": "2026-12-12T11:00:00+00:00",
     "duration": 18000
+  },
+  "377095": {
+    "resource": "luogu.com.cn",
+    "id": "377095",
+    "event": "Aboi Round 4 / 1225 欢乐赛！",
+    "href": "https://www.luogu.com.cn/contest/377095",
+    "start": "2026-12-25T09:00:00+00:00",
+    "end": "2026-12-27T06:00:00+00:00",
+    "duration": 162000
+  },
+  "294730": {
+    "resource": "luogu.com.cn",
+    "id": "294730",
+    "event": "【LGR-319-Div.2】洛谷 12 月月赛 III & CZOI Round 9",
+    "href": "https://www.luogu.com.cn/contest/294730",
+    "start": "2026-12-20T06:00:00+00:00",
+    "end": "2026-12-20T10:00:00+00:00",
+    "duration": 14400
+  },
+  "378653": {
+    "resource": "luogu.com.cn",
+    "id": "378653",
+    "event": "华东理工大学 2026 年程序设计竞赛新生赛（重现赛）",
+    "href": "https://www.luogu.com.cn/contest/378653",
+    "start": "2026-12-13T01:30:00+00:00",
+    "end": "2026-12-13T05:30:00+00:00",
+    "duration": 14400
+  },
+  "339988": {
+    "resource": "luogu.com.cn",
+    "id": "339988",
+    "event": "XHBOI Round 2",
+    "href": "https://www.luogu.com.cn/contest/339988",
+    "start": "2026-12-12T11:00:00+00:00",
+    "end": "2026-12-12T14:30:00+00:00",
+    "duration": 12600
   }
 }
