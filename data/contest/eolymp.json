@@ -610,5 +610,14 @@
     "start": "2026-12-13T12:00:00+00:00",
     "end": "2026-12-13T14:00:00+00:00",
     "duration": 7200
+  },
+  "wp35": {
+    "resource": "basecamp.eolymp.com",
+    "id": "wp35",
+    "event": "Weekend Practice #35",
+    "href": "https://basecamp.eolymp.com/en/contests/wp35",
+    "start": "2026-12-20T12:00:00+00:00",
+    "end": "2026-12-20T14:00:00+00:00",
+    "duration": 7200
   }
 }

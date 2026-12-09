@@ -515,7 +515,7 @@
   "munhaegi-open-contest-day-1": {
     "resource": "doj.kr",
     "id": "munhaegi-open-contest-day-1",
-    "event": "문해기 Open Contest Day 1",
+    "event": "KAIST CS.20002 Final Exam Day 1 Open Contest",
     "href": "https://doj.kr/ja/contests/munhaegi-open-contest-day-1",
     "start": "2026-12-11T08:00:00+00:00",
     "end": "2026-12-18T08:00:00+00:00",
@@ -524,7 +524,7 @@
   "munhaegi-open-contest-day-2": {
     "resource": "doj.kr",
     "id": "munhaegi-open-contest-day-2",
-    "event": "문해기 Open Contest Day 2",
+    "event": "KAIST CS.20002 Final Exam Day 2 Open Contest",
     "href": "https://doj.kr/ja/contests/munhaegi-open-contest-day-2",
     "start": "2026-12-18T08:00:00+00:00",
     "end": "2026-12-25T08:00:00+00:00",
