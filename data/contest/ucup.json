@@ -1,0 +1,20 @@
+{
+  "ucup-5-11": {
+    "resource": "ucup.ac",
+    "id": "ucup-5-11",
+    "event": "Universal Cup Season 5 Stage 11: Jingzhou",
+    "href": "https://ucup.ac/#season-5-online-stages",
+    "start": "2026-12-12T01:00:00+00:00",
+    "end": "2026-12-12T23:00:00+00:00",
+    "duration": 18000
+  },
+  "ucup-5-12": {
+    "resource": "ucup.ac",
+    "id": "ucup-5-12",
+    "event": "Universal Cup Season 5 Stage 12: Yunlin",
+    "href": "https://ucup.ac/#season-5-online-stages",
+    "start": "2026-12-19T01:00:00+00:00",
+    "end": "2026-12-19T23:00:00+00:00",
+    "duration": 18000
+  }
+}

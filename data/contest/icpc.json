@@ -1,0 +1,74 @@
+{
+  "2025_domestic": {
+    "resource": "icpc.jp",
+    "id": "2025_domestic",
+    "event": "ICPC 2025 国内予選",
+    "href": "https://icpc.jp/2025/domestic/",
+    "start": "2025-07-04T07:30:00+00:00",
+    "end": "2025-07-04T10:30:00+00:00",
+    "duration": 10800
+  },
+  "2026_apac_championship": {
+    "resource": "apac.icpc.global",
+    "id": "2026_apac_championship",
+    "event": "The 2026 ICPC Asia Pacific Championship",
+    "href": "https://apac26.icpc.tw/championship/2026/schedule/",
+    "start": "2026-03-08T01:30:00+00:00",
+    "end": "2026-03-08T06:30:00+00:00",
+    "duration": 18000
+  },
+  "2026_domestic": {
+    "resource": "icpc.jp",
+    "id": "2026_domestic",
+    "event": "ICPC 2026 国内予選",
+    "href": "https://icpc.jp/2026/domestic/",
+    "start": "2026-07-03T07:30:00+00:00",
+    "end": "2026-07-03T10:30:00+00:00",
+    "duration": 10800
+  },
+  "2026_seoul_regional": {
+    "resource": "icpckorea.org",
+    "id": "2026_seoul_regional",
+    "event": "ICPC 2026 Asia Seoul Regional",
+    "href": "https://icpckorea.org/archives/3517/",
+    "start": "2026-11-14T01:00:00+00:00",
+    "end": "2026-11-14T06:00:00+00:00",
+    "duration": 18000
+  },
+  "2026_jakarta_regional": {
+    "resource": "icpc-idn.github.io",
+    "id": "2026_jakarta_regional",
+    "event": "ICPC 2026 Asia Jakarta Regional",
+    "href": "https://icpc-idn.github.io/web-icpc/2026/regional/rundown/",
+    "start": "2026-11-29T03:00:00+00:00",
+    "end": "2026-11-29T08:00:00+00:00",
+    "duration": 18000
+  },
+  "2026_regional": {
+    "resource": "icpc.jp",
+    "id": "2026_regional",
+    "event": "ICPC 2026 Asia Yokohama Regional",
+    "href": "https://icpc.jp/2026/regional/",
+    "start": "2026-12-06T00:00:00+00:00",
+    "end": "2026-12-06T05:30:00+00:00",
+    "duration": 19800
+  },
+  "2026_danang_regional": {
+    "resource": "acm-icpc.olp.vn",
+    "id": "2026_danang_regional",
+    "event": "ICPC 2026 Asia Danang Regional",
+    "href": "https://acm-icpc.olp.vn/schedule",
+    "start": "2026-12-11T01:00:00+00:00",
+    "end": "2026-12-11T06:00:00+00:00",
+    "duration": 18000
+  },
+  "2026_yunlin_regional": {
+    "resource": "www.icpc.tw",
+    "id": "2026_yunlin_regional",
+    "event": "ICPC 2026 Asia Yunlin Regional",
+    "href": "https://www.icpc.tw/en/events/2026/schedule/",
+    "start": "2026-12-13T01:30:00+00:00",
+    "end": "2026-12-13T06:30:00+00:00",
+    "duration": 18000
+  }
+}

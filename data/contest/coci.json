@@ -1,0 +1,29 @@
+{
+  "coci-2026-2027-3": {
+    "resource": "hsin.hr",
+    "id": "coci-2026-2027-3",
+    "event": "COCI 2026/2027 Contest #3",
+    "href": "https://hsin.hr/coci/",
+    "start": "2026-12-12T14:00:00+00:00",
+    "end": "2026-12-12T17:00:00+00:00",
+    "duration": 10800
+  },
+  "coci-2026-2027-4": {
+    "resource": "hsin.hr",
+    "id": "coci-2026-2027-4",
+    "event": "COCI 2026/2027 Contest #4",
+    "href": "https://hsin.hr/coci/",
+    "start": "2027-01-23T14:00:00+00:00",
+    "end": "2027-01-23T17:00:00+00:00",
+    "duration": 10800
+  },
+  "coci-2026-2027-5": {
+    "resource": "hsin.hr",
+    "id": "coci-2026-2027-5",
+    "event": "COCI 2026/2027 Contest #5",
+    "href": "https://hsin.hr/coci/",
+    "start": "2027-02-20T14:00:00+00:00",
+    "end": "2027-02-20T17:00:00+00:00",
+    "duration": 10800
+  }
+}
