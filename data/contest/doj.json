@@ -529,5 +529,14 @@
     "start": "2026-12-18T08:00:00+00:00",
     "end": "2026-12-25T08:00:00+00:00",
     "duration": 10800
+  },
+  "gcd2": {
+    "resource": "doj.kr",
+    "id": "gcd2",
+    "event": "DOJ Grand Contest 2",
+    "href": "https://doj.kr/ja/contests/gcd2",
+    "start": "2026-12-12T23:00:00+00:00",
+    "end": "2026-12-23T02:00:00+00:00",
+    "duration": 18000
   }
 }
