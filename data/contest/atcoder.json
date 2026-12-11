@@ -1690,5 +1690,32 @@
     "start": "2026-12-26T06:00:00+00:00",
     "end": "2026-12-26T10:00:00+00:00",
     "duration": 14400
+  },
+  "future-contest-2027-final": {
+    "resource": "atcoder.jp",
+    "id": "future-contest-2027-final",
+    "event": "HACK TO THE FUTURE 2027 10回目記念特別本選",
+    "href": "https://atcoder.jp/contests/future-contest-2027-final",
+    "start": "2026-12-12T01:30:00+00:00",
+    "end": "2026-12-12T07:30:00+00:00",
+    "duration": 21600
+  },
+  "future-contest-2027-final-open": {
+    "resource": "atcoder.jp",
+    "id": "future-contest-2027-final-open",
+    "event": "HACK TO THE FUTURE 2027 10回目記念特別本選 オープンコンテスト",
+    "href": "https://atcoder.jp/contests/future-contest-2027-final-open",
+    "start": "2026-12-12T01:30:00+00:00",
+    "end": "2026-12-12T07:30:00+00:00",
+    "duration": 21600
+  },
+  "arc235": {
+    "resource": "atcoder.jp",
+    "id": "arc235",
+    "event": "ALGO ARTIS プログラミングコンテスト2027 新春（AtCoder Regular Contest-- 235）",
+    "href": "https://atcoder.jp/contests/arc235",
+    "start": "2027-01-10T12:00:00+00:00",
+    "end": "2027-01-10T14:00:00+00:00",
+    "duration": 7200
   }
 }
