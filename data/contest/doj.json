@@ -538,5 +538,23 @@
     "start": "2026-12-12T23:00:00+00:00",
     "end": "2026-12-23T02:00:00+00:00",
     "duration": 18000
+  },
+  "ez-contest-4": {
+    "resource": "doj.kr",
+    "id": "ez-contest-4",
+    "event": "EZ Contest 4 Div. 1",
+    "href": "https://doj.kr/ja/contests/ez-contest-4",
+    "start": "2026-12-19T04:00:00+00:00",
+    "end": "2026-12-19T09:00:00+00:00",
+    "duration": 18000
+  },
+  "ez-contest-4-div2": {
+    "resource": "doj.kr",
+    "id": "ez-contest-4-div2",
+    "event": "EZ Contest 4 Div. 2",
+    "href": "https://doj.kr/ja/contests/ez-contest-4-div2",
+    "start": "2026-12-19T04:00:00+00:00",
+    "end": "2026-12-19T09:00:00+00:00",
+    "duration": 18000
   }
 }
