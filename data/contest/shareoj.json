@@ -115,5 +115,14 @@
     "start": "2027-01-09T12:00:00+00:00",
     "end": "2027-01-09T15:00:00+00:00",
     "duration": 10800
+  },
+  "2a1ce39c-4d85-421e-b712-76ae239830fb": {
+    "resource": "share-oj.net",
+    "id": "2a1ce39c-4d85-421e-b712-76ae239830fb",
+    "event": "hiryuN contest 1",
+    "href": "https://www.share-oj.net/contests/2a1ce39c-4d85-421e-b712-76ae239830fb",
+    "start": "2026-12-27T05:00:00+00:00",
+    "end": "2026-12-27T06:30:00+00:00",
+    "duration": 5400
   }
 }

@@ -556,5 +556,41 @@
     "start": "2026-12-19T04:00:00+00:00",
     "end": "2026-12-19T09:00:00+00:00",
     "duration": 18000
+  },
+  "bcd21": {
+    "resource": "doj.kr",
+    "id": "bcd21",
+    "event": "DOJ Beginner Contest 21",
+    "href": "https://doj.kr/ja/contests/bcd21",
+    "start": "2026-12-13T01:00:00+00:00",
+    "end": "2026-12-20T01:00:00+00:00",
+    "duration": 6000
+  },
+  "scioi-2026-div1": {
+    "resource": "doj.kr",
+    "id": "scioi-2026-div1",
+    "event": "SciOI 2026 Div. 1 (DOJ Grand Contest 3)",
+    "href": "https://doj.kr/ja/contests/scioi-2026-div1",
+    "start": "2026-12-23T15:00:00+00:00",
+    "end": "2027-01-02T15:00:00+00:00",
+    "duration": 14400
+  },
+  "scioi-2026-div2": {
+    "resource": "doj.kr",
+    "id": "scioi-2026-div2",
+    "event": "SciOI 2026 Div. 2 (DOJ Contest 12)",
+    "href": "https://doj.kr/ja/contests/scioi-2026-div2",
+    "start": "2026-12-23T15:00:00+00:00",
+    "end": "2027-01-02T15:00:00+00:00",
+    "duration": 10800
+  },
+  "mineandpickaxecontest1": {
+    "resource": "doj.kr",
+    "id": "mineandpickaxecontest1",
+    "event": "제1회 광산과 곡괭이 Contest",
+    "href": "https://doj.kr/ja/contests/mineandpickaxecontest1",
+    "start": "2027-01-03T05:00:00+00:00",
+    "end": "2027-01-03T09:00:00+00:00",
+    "duration": 14400
   }
 }
