@@ -106,5 +106,14 @@
     "start": "2026-12-20T14:00:00+00:00",
     "end": "2026-12-20T16:00:00+00:00",
     "duration": 7200
+  },
+  "66": {
+    "resource": "samcoding.uz",
+    "id": "66",
+    "event": "2026–2027 ICPC, NERC, Northern Eurasia Finals (Mirror)",
+    "href": "https://samcoding.uz/contests/66",
+    "start": "2026-12-13T14:00:00+00:00",
+    "end": "2026-12-13T18:00:00+00:00",
+    "duration": 14400
   }
 }
