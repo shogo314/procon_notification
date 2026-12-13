@@ -1483,5 +1483,14 @@
     "start": "2026-12-11T14:45:00+00:00",
     "end": "2026-12-11T17:00:00+00:00",
     "duration": 8100
+  },
+  "2298": {
+    "resource": "codeforces.com",
+    "id": "2298",
+    "event": "Codeforces Round 1142 (Div. 3)",
+    "href": "https://codeforces.com/contests/2298",
+    "start": "2026-12-22T14:35:00+00:00",
+    "end": "2026-12-22T16:50:00+00:00",
+    "duration": 8100
   }
 }
