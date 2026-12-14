@@ -1717,5 +1717,14 @@
     "start": "2027-01-10T12:00:00+00:00",
     "end": "2027-01-10T14:00:00+00:00",
     "duration": 7200
+  },
+  "masters2027-qual": {
+    "resource": "atcoder.jp",
+    "id": "masters2027-qual",
+    "event": "第四回マスターズ選手権-予選-",
+    "href": "https://atcoder.jp/contests/masters2027-qual",
+    "start": "2027-02-28T04:00:00+00:00",
+    "end": "2027-02-28T10:00:00+00:00",
+    "duration": 21600
   }
 }
