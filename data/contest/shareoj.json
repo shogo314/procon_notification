@@ -124,5 +124,14 @@
     "start": "2026-12-27T05:00:00+00:00",
     "end": "2026-12-27T06:30:00+00:00",
     "duration": 5400
+  },
+  "037198af-a75f-4e31-bc1e-eed8f143608b": {
+    "resource": "share-oj.net",
+    "id": "037198af-a75f-4e31-bc1e-eed8f143608b",
+    "event": "Milkcoffee Run-twice Contest",
+    "href": "https://www.share-oj.net/contests/037198af-a75f-4e31-bc1e-eed8f143608b",
+    "start": "9998-12-31T15:00:00+00:00",
+    "end": "9998-12-31T17:00:00+00:00",
+    "duration": 7200
   }
 }
