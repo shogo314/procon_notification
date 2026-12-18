@@ -740,7 +740,7 @@
   "636": {
     "resource": "yukicoder.me",
     "id": "636",
-    "event": "yukicoder contest",
+    "event": "yukicoder contest 529",
     "href": "https://yukicoder.me/contests/636",
     "start": "2027-01-08T12:20:00+00:00",
     "end": "2027-01-08T14:20:00+00:00",
@@ -799,5 +799,14 @@
     "start": "2027-03-21T03:00:00+00:00",
     "end": "2027-03-21T08:00:00+00:00",
     "duration": 18000
+  },
+  "643": {
+    "resource": "yukicoder.me",
+    "id": "643",
+    "event": "yukicoder contest",
+    "href": "https://yukicoder.me/contests/643",
+    "start": "2027-01-29T12:20:00+00:00",
+    "end": "2027-01-29T15:20:00+00:00",
+    "duration": 10800
   }
 }

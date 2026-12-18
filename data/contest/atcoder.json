@@ -1753,5 +1753,23 @@
     "start": "2026-12-19T00:30:00+00:00",
     "end": "2026-12-19T04:30:00+00:00",
     "duration": 14400
+  },
+  "ajo2026heuristic-final": {
+    "resource": "atcoder.jp",
+    "id": "ajo2026heuristic-final",
+    "event": "第三回 AtCoder Japan Open Heuristic -決勝-",
+    "href": "https://atcoder.jp/contests/ajo2026heuristic-final",
+    "start": "2026-12-19T00:30:00+00:00",
+    "end": "2026-12-19T07:30:00+00:00",
+    "duration": 25200
+  },
+  "xmascon26": {
+    "resource": "atcoder.jp",
+    "id": "xmascon26",
+    "event": "Xmas Contest 2026",
+    "href": "https://atcoder.jp/contests/xmascon26",
+    "start": "2026-12-24T11:00:00+00:00",
+    "end": "2026-12-24T14:00:00+00:00",
+    "duration": 10800
   }
 }

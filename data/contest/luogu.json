@@ -2950,5 +2950,32 @@
     "start": "2026-12-24T06:00:00+00:00",
     "end": "2026-12-24T10:00:00+00:00",
     "duration": 14400
+  },
+  "336953": {
+    "resource": "luogu.com.cn",
+    "id": "336953",
+    "event": "『Cyrene OI』Round 1",
+    "href": "https://www.luogu.com.cn/contest/336953",
+    "start": "2027-01-17T06:00:00+00:00",
+    "end": "2027-01-17T10:30:00+00:00",
+    "duration": 16200
+  },
+  "380132": {
+    "resource": "luogu.com.cn",
+    "id": "380132",
+    "event": "【LGR-325-Div.2】洛谷 1 月月赛 II &「LAOI」Round 7",
+    "href": "https://www.luogu.com.cn/contest/380132",
+    "start": "2027-01-09T06:00:00+00:00",
+    "end": "2027-01-09T10:00:00+00:00",
+    "duration": 14400
+  },
+  "242442": {
+    "resource": "luogu.com.cn",
+    "id": "242442",
+    "event": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
+    "href": "https://www.luogu.com.cn/contest/242442",
+    "start": "2027-01-09T06:00:00+00:00",
+    "end": "2027-01-09T10:00:00+00:00",
+    "duration": 14400
   }
 }
