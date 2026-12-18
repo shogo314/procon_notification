@@ -18,19 +18,27 @@ function announcementText(contest: ContestEntry, contests: ContestEntry[]) {
     event = `LeetCode ${event}`;
   }
 
+  if (contest.resource === 'basecamp.eolymp.com' && /^Weekend Practice\b/i.test(event)) {
+    event = `Eolymp ${event}`;
+  }
+
   if (contest.resource === 'codeforces.com') {
     const divisions = event.match(/\bDiv\. \d+\b/g);
-    if (divisions?.length === 1 && ['Div. 1', 'Div. 2'].includes(divisions[0])) {
+    const supportedDivisions = ['Div. 1', 'Div. 2', 'Div. 3'];
+    if (divisions?.length === 1 && supportedDivisions.includes(divisions[0])) {
       const division = divisions[0];
-      const isFirst = division === 'Div. 1';
-      const partnerName = event.replace(division, isFirst ? 'Div. 2' : 'Div. 1');
-      const partner = contests.find(other =>
-        other.resource === contest.resource && other.event === partnerName &&
-        Date.parse(other.start) === Date.parse(contest.start)
-      );
-      if (partner) {
-        event = event.replace(division, 'Div. 1, Div. 2');
-        const ids = isFirst ? [contest.id, partner.id] : [partner.id, contest.id];
+      const start = Date.parse(contest.start);
+      const matchingDivisions = supportedDivisions.flatMap(name => {
+        const matchingEvent = event.replace(division, name);
+        const match = name === division ? contest : contests.find(other =>
+          other.resource === contest.resource && other.event === matchingEvent &&
+          Date.parse(other.start) === start
+        );
+        return match ? [{ name, id: match.id }] : [];
+      });
+      if (matchingDivisions.length > 1) {
+        event = event.replace(division, matchingDivisions.map(({ name }) => name).join(', '));
+        const ids = matchingDivisions.map(({ id }) => id);
         href = `https://codeforces.com/contests/${ids.join(',')}`;
       }
     }

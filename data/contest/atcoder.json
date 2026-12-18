@@ -1735,5 +1735,23 @@
     "start": "2027-01-09T12:00:00+00:00",
     "end": "2027-01-09T13:40:00+00:00",
     "duration": 6000
+  },
+  "ajo2026algo-final": {
+    "resource": "atcoder.jp",
+    "id": "ajo2026algo-final",
+    "event": "第三回 AtCoder Japan Open Algorithm -決勝-",
+    "href": "https://atcoder.jp/contests/ajo2026algo-final",
+    "start": "2026-12-19T00:30:00+00:00",
+    "end": "2026-12-19T04:30:00+00:00",
+    "duration": 14400
+  },
+  "ajo2026algo-final-open": {
+    "resource": "atcoder.jp",
+    "id": "ajo2026algo-final-open",
+    "event": "第三回 AtCoder Japan Open Algorithm -決勝-（オープンコンテスト）",
+    "href": "https://atcoder.jp/contests/ajo2026algo-final-open",
+    "start": "2026-12-19T00:30:00+00:00",
+    "end": "2026-12-19T04:30:00+00:00",
+    "duration": 14400
   }
 }

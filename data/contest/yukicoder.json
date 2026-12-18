@@ -790,5 +790,14 @@
     "start": "2027-03-22T03:00:00+00:00",
     "end": "2027-03-22T08:00:00+00:00",
     "duration": 18000
+  },
+  "642": {
+    "resource": "yukicoder.me",
+    "id": "642",
+    "event": "OUPC 2026",
+    "href": "https://yukicoder.me/contests/642",
+    "start": "2027-03-21T03:00:00+00:00",
+    "end": "2027-03-21T08:00:00+00:00",
+    "duration": 18000
   }
 }
