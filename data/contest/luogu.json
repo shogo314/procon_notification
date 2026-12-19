@@ -2947,9 +2947,9 @@
     "id": "376318",
     "event": "【咕值赛】想获得红名作为圣诞礼物吗？",
     "href": "https://www.luogu.com.cn/contest/376318",
-    "start": "2026-12-24T06:00:00+00:00",
-    "end": "2026-12-24T10:00:00+00:00",
-    "duration": 14400
+    "start": "2026-12-24T07:00:00+00:00",
+    "end": "2026-12-24T12:00:00+00:00",
+    "duration": 18000
   },
   "336953": {
     "resource": "luogu.com.cn",
@@ -2975,13 +2975,13 @@
     "event": "【LGR-325-Div.1】洛谷 1 月月赛 II &「LAOI」Round 7",
     "href": "https://www.luogu.com.cn/contest/242442",
     "start": "2027-01-09T06:00:00+00:00",
-    "end": "2027-01-09T10:00:00+00:00",
-    "duration": 14400
+    "end": "2027-01-09T11:00:00+00:00",
+    "duration": 18000
   },
   "380424": {
     "resource": "luogu.com.cn",
     "id": "380424",
-    "event": "【LGR-324-Div.2】洛谷 12 月月赛 & AOI Round 1",
+    "event": "【LGR-324-Div.2】洛谷 12 月月赛 IV & AOI Round 1",
     "href": "https://www.luogu.com.cn/contest/380424",
     "start": "2026-12-27T06:00:00+00:00",
     "end": "2026-12-27T10:00:00+00:00",
@@ -2990,10 +2990,28 @@
   "150897": {
     "resource": "luogu.com.cn",
     "id": "150897",
-    "event": "【LGR-324-Div.1】洛谷 12 月月赛 & AOI Round 1",
+    "event": "【LGR-324-Div.1】洛谷 12 月月赛 IV & AOI Round 1",
     "href": "https://www.luogu.com.cn/contest/150897",
     "start": "2026-12-27T06:00:00+00:00",
     "end": "2026-12-27T10:00:00+00:00",
     "duration": 14400
+  },
+  "381039": {
+    "resource": "luogu.com.cn",
+    "id": "381039",
+    "event": "【LGR-322-Div.2】洛谷 1 月月赛 I & WAOI R14",
+    "href": "https://www.luogu.com.cn/contest/381039",
+    "start": "2027-01-02T06:00:00+00:00",
+    "end": "2027-01-02T10:00:00+00:00",
+    "duration": 14400
+  },
+  "319868": {
+    "resource": "luogu.com.cn",
+    "id": "319868",
+    "event": "【LGR-322-Div.1】洛谷 1 月月赛 I & WAOI R14",
+    "href": "https://www.luogu.com.cn/contest/319868",
+    "start": "2027-01-02T06:00:00+00:00",
+    "end": "2027-01-02T11:00:00+00:00",
+    "duration": 18000
   }
 }
