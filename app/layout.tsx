@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
+import { accountsEnabled } from "@/lib/profiles";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -35,7 +36,7 @@ export default function RootLayout({
     </head>
       <body className="antialiased bg-white text-black min-h-screen">
         <header className="border-b py-4 px-4 bg-gray-50">
-          <div className="max-w-5xl mx-auto flex items-center justify-between">
+          <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <h1 className="text-xl font-bold">
               <Link href="/">Procon Notification</Link>
             </h1>
@@ -46,6 +47,11 @@ export default function RootLayout({
               <Link href="/about" className="hover:underline">
                 このサイトについて
               </Link>
+              {accountsEnabled && (
+                <Link href="/me" className="hover:underline">
+                  アカウント
+                </Link>
+              )}
             </nav>
           </div>
         </header>

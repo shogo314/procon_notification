@@ -31,3 +31,24 @@ npm run build
 ```
 
 Next.js が静的ファイルを `out/` に生成します。Cloudflare Pages の出力ディレクトリには `out` を指定します。
+
+## アカウント機能の設定
+
+1. Supabase プロジェクトを作成し、SQL Editor かマイグレーションで
+   [プロフィール用 SQL](supabase/migrations/20261221000000_profiles.sql) を適用します。
+2. GitHub OAuth App を作成します。Authorization callback URL は Supabase の GitHub プロバイダー設定に表示される URL を指定します。
+   Client ID と Client Secret は Supabase に設定し、使用するログイン方法は GitHub のみにします。
+3. Supabase Auth の Site URL に本番サイトの URL を指定し、Redirect URLs に実際の戻り先（例
+   `https://procon-notification.pages.dev/me`、`http://localhost:3000/me`）を追加します。
+4. Cloudflare Pages のビルド環境またはローカルの `.env.local` に次の値を設定します。
+
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+   ```
+
+   ブラウザ向けの公開可能キーを使用します。Supabase の秘密キーや GitHub の Client Secret はここに設定しません。
+
+ログイン後に `/me` で表示名を登録すると公開プロフィールが作られます。
+退会依頼は本人確認後に Supabase の Authentication → Users から該当ユーザーを削除します。
+プロフィールも連動して削除され、公開番号は再利用されません。
