@@ -11,6 +11,7 @@ import {
   profileUrl,
   type Profile,
 } from '@/lib/profiles';
+import AtCoderLinkForm from './AtCoderLinkForm';
 
 const actionClass = 'rounded border border-gray-400 px-4 py-2 hover:bg-gray-100 disabled:opacity-50';
 
@@ -170,35 +171,38 @@ function ProfileForm() {
   }
 
   return (
-    <form onSubmit={save} className="space-y-3">
-      <label htmlFor="display-name" className="block font-semibold">表示名</label>
-      <input
-        id="display-name"
-        type="text"
-        value={name}
-        onChange={(event) => {
-          setName(event.target.value);
-          setSaved(false);
-        }}
-        aria-describedby="display-name-help"
-        className="w-full rounded border border-gray-400 px-3 py-2"
-        disabled={pending}
-        autoComplete="nickname"
-        dir="auto"
-        required
-      />
-      <p id="display-name-help" className="text-sm text-gray-700">
-        表示名は公開されます。保存時に前後の空白を取り除き、Unicode NFC に正規化します。
-        正規化後のコードポイントで1〜32文字です。日本語や絵文字も使えます。
-      </p>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
-      {saved && <p role="status">表示名を保存しました。</p>}
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={pending} className={actionClass}>
-          {profile ? '表示名を保存' : '登録してプロフィールを公開'}
-        </button>
-        {profile && <Link href={profileUrl(profile.id)} className="text-blue-700 underline">公開プロフィール</Link>}
-      </div>
-    </form>
+    <>
+      <form onSubmit={save} className="space-y-3">
+        <label htmlFor="display-name" className="block font-semibold">表示名</label>
+        <input
+          id="display-name"
+          type="text"
+          value={name}
+          onChange={(event) => {
+            setName(event.target.value);
+            setSaved(false);
+          }}
+          aria-describedby="display-name-help"
+          className="w-full rounded border border-gray-400 px-3 py-2"
+          disabled={pending}
+          autoComplete="nickname"
+          dir="auto"
+          required
+        />
+        <p id="display-name-help" className="text-sm text-gray-700">
+          表示名は公開されます。保存時に前後の空白を取り除き、Unicode NFC に正規化します。
+          正規化後のコードポイントで1〜32文字です。日本語や絵文字も使えます。
+        </p>
+        {error && <p role="alert" className="text-red-700">{error}</p>}
+        {saved && <p role="status">表示名を保存しました。</p>}
+        <div className="flex flex-wrap items-center gap-4">
+          <button type="submit" disabled={pending} className={actionClass}>
+            {profile ? '表示名を保存' : '登録してプロフィールを公開'}
+          </button>
+          {profile && <Link href={profileUrl(profile.id)} className="text-blue-700 underline">公開プロフィール</Link>}
+        </div>
+      </form>
+      {profile && <AtCoderLinkForm />}
+    </>
   );
 }

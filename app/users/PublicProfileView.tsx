@@ -3,6 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { getProfilesClient, type Profile } from '@/lib/profiles';
+import AtCoderHistory from './AtCoderHistory';
 
 export default function PublicProfileView() {
   const id = useSearchParams().get('id');
@@ -41,15 +42,18 @@ function PublicProfile({ id }: { id: string }) {
   if (!profile) return <p>プロフィールが見つかりません。</p>;
 
   return (
-    <dl className="space-y-3">
-      <div>
-        <dt className="text-sm text-gray-600">表示名</dt>
-        <dd className="text-xl font-semibold wrap-anywhere"><bdi>{profile.display_name}</bdi></dd>
-      </div>
-      <div>
-        <dt className="text-sm text-gray-600">ユーザー番号</dt>
-        <dd>{profile.id}</dd>
-      </div>
-    </dl>
+    <>
+      <dl className="space-y-3">
+        <div>
+          <dt className="text-sm text-gray-600">表示名</dt>
+          <dd className="text-xl font-semibold wrap-anywhere"><bdi>{profile.display_name}</bdi></dd>
+        </div>
+        <div>
+          <dt className="text-sm text-gray-600">ユーザー番号</dt>
+          <dd>{profile.id}</dd>
+        </div>
+      </dl>
+      <AtCoderHistory profileId={profile.id} />
+    </>
   );
 }

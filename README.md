@@ -52,3 +52,18 @@ Next.js が静的ファイルを `out/` に生成します。Cloudflare Pages �
 ログイン後に `/me` で表示名を登録すると公開プロフィールが作られます。
 退会依頼は本人確認後に Supabase の Authentication → Users から該当ユーザーを削除します。
 プロフィールも連動して削除され、公開番号は再利用されません。
+
+## AtCoder 参加履歴の更新
+
+1. [参加履歴用 SQL](supabase/migrations/20261221001000_atcoder_history.sql) を Supabase に適用します。
+2. ログインして `/me` で AtCoder ハンドルを登録します。
+3. 更新ジョブの Python 環境に `python3 -m pip install -r scripts/requirements.txt` で依存関係を入れます。
+   実行環境には `SUPABASE_URL` と `SUPABASE_SECRET_KEY`（`sb_secret_...`）を用意します。
+   秘密キーはサーバー側でのみ使い、Cloudflare Pages や `NEXT_PUBLIC_*` の変数には設定しません。
+4. リポジトリのルートで `python3 scripts/sync_atcoder_history.py --handle <登録済みハンドル>` を実行し、
+   公開プロフィールに履歴が出ることを確認します。
+5. 大会一覧の定期更新と同じ環境で、上のコマンドから `--handle` を外したものを毎朝1回実行します。
+
+更新ジョブは AtCoder の公開成績表からアルゴリズム・ヒューリスティックの両方を取得し、5秒以上間隔を空けます。
+各ハンドルについて両方を取得できたときに Supabase に反映します。失敗時は前回の成功データを表示します。
+同じハンドルを登録したプロフィール間では履歴データを共有します。
