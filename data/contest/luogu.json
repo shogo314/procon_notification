@@ -2947,9 +2947,9 @@
     "id": "376318",
     "event": "【咕值赛】想获得红名作为圣诞礼物吗？",
     "href": "https://www.luogu.com.cn/contest/376318",
-    "start": "2026-12-24T07:00:00+00:00",
-    "end": "2026-12-24T12:00:00+00:00",
-    "duration": 18000
+    "start": "2026-12-24T10:00:00+00:00",
+    "end": "2026-12-24T16:00:00+00:00",
+    "duration": 21600
   },
   "336953": {
     "resource": "luogu.com.cn",
@@ -3013,5 +3013,14 @@
     "start": "2027-01-02T06:00:00+00:00",
     "end": "2027-01-02T11:00:00+00:00",
     "duration": 18000
+  },
+  "376386": {
+    "resource": "luogu.com.cn",
+    "id": "376386",
+    "event": "「DBOI」Round 9：Happy 18th Birthday, Shunpower!",
+    "href": "https://www.luogu.com.cn/contest/376386",
+    "start": "2027-01-01T10:30:00+00:00",
+    "end": "2027-01-01T13:00:00+00:00",
+    "duration": 9000
   }
 }
