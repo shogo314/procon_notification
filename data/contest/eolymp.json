@@ -619,5 +619,14 @@
     "start": "2026-12-20T12:00:00+00:00",
     "end": "2026-12-20T14:00:00+00:00",
     "duration": 7200
+  },
+  "60a0nq9pbd1dn8uieqnq2s01ro": {
+    "resource": "basecamp.eolymp.com",
+    "id": "60a0nq9pbd1dn8uieqnq2s01ro",
+    "event": "Blitz Round #30",
+    "href": "https://basecamp.eolymp.com/en/contests/60a0nq9pbd1dn8uieqnq2s01ro",
+    "start": "2027-01-03T11:00:00+00:00",
+    "end": "2027-01-03T12:45:00+00:00",
+    "duration": 6300
   }
 }
