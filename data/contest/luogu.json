@@ -3022,5 +3022,23 @@
     "start": "2027-01-01T10:30:00+00:00",
     "end": "2027-01-01T13:00:00+00:00",
     "duration": 9000
+  },
+  "377345": {
+    "resource": "luogu.com.cn",
+    "id": "377345",
+    "event": "「LAOI」联合神选 2027 Day 2 & Round 25",
+    "href": "https://www.luogu.com.cn/contest/377345",
+    "start": "2027-02-14T00:30:00+00:00",
+    "end": "2027-02-14T05:30:00+00:00",
+    "duration": 18000
+  },
+  "377257": {
+    "resource": "luogu.com.cn",
+    "id": "377257",
+    "event": "「LAOI」联合神选 2027 Day 1 & Round 25",
+    "href": "https://www.luogu.com.cn/contest/377257",
+    "start": "2027-02-13T00:30:00+00:00",
+    "end": "2027-02-13T05:30:00+00:00",
+    "duration": 18000
   }
 }

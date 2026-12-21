@@ -1780,5 +1780,41 @@
     "start": "2026-12-20T11:00:00+00:00",
     "end": "2026-12-20T13:00:00+00:00",
     "duration": 7200
+  },
+  "146161": {
+    "resource": "ac.nowcoder.com",
+    "id": "146161",
+    "event": "牛客挑战赛95",
+    "href": "https://ac.nowcoder.com/acm/contest/146161",
+    "start": "2026-12-25T11:00:00+00:00",
+    "end": "2026-12-25T14:00:00+00:00",
+    "duration": 10800
+  },
+  "146164": {
+    "resource": "ac.nowcoder.com",
+    "id": "146164",
+    "event": "牛客周赛 Round 176",
+    "href": "https://ac.nowcoder.com/acm/contest/146164",
+    "start": "2026-12-27T11:00:00+00:00",
+    "end": "2026-12-27T13:00:00+00:00",
+    "duration": 7200
+  },
+  "146190": {
+    "resource": "ac.nowcoder.com",
+    "id": "146190",
+    "event": "牛客练习赛162",
+    "href": "https://ac.nowcoder.com/acm/contest/146190",
+    "start": "2027-01-01T11:00:00+00:00",
+    "end": "2027-01-01T13:30:00+00:00",
+    "duration": 9000
+  },
+  "146194": {
+    "resource": "ac.nowcoder.com",
+    "id": "146194",
+    "event": "牛客周赛 Round 177",
+    "href": "https://ac.nowcoder.com/acm/contest/146194",
+    "start": "2027-01-03T11:00:00+00:00",
+    "end": "2027-01-03T13:00:00+00:00",
+    "duration": 7200
   }
 }

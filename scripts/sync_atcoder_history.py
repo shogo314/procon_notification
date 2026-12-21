@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from protego import Protego
 
@@ -109,29 +109,42 @@ class NoRedirects(HTTPRedirectHandler):
 
 
 class PublicHistorySource:
+    lowercase_handle = True
+
     def __init__(self, base_url):
         self.base_url = base_url
         self.opener = build_opener(NoRedirects())
         self.last_request = None
         self.delay = 5
-        self.robots = Protego.parse(self.read("/robots.txt"))
+        try:
+            robots_text = self.read("/robots.txt")
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            robots_text = ""
+        self.robots = Protego.parse(robots_text)
         self.delay = max(self.delay, self.robots.crawl_delay(USER_AGENT) or 0)
 
-    def read(self, path):
+    def read(self, path, payload=None):
         if self.last_request is not None:
             time.sleep(max(0, self.delay - (time.monotonic() - self.last_request)))
         self.last_request = time.monotonic()
-        request = Request(self.base_url + path, headers={"User-Agent": USER_AGENT})
+        headers = {"User-Agent": USER_AGENT}
+        body = None
+        if payload is not None:
+            headers["Content-Type"] = "application/json"
+            body = json.dumps(payload).encode()
+        request = Request(self.base_url + path, data=body, headers=headers)
         with self.opener.open(request, timeout=20) as response:
             body = response.read(MAX_RESPONSE_BYTES + 1)
             if len(body) > MAX_RESPONSE_BYTES:
                 raise ValueError("取得先の応答が大きすぎます")
             return body.decode("utf-8")
 
-    def read_public(self, path):
+    def read_public(self, path, payload=None):
         if not self.robots.can_fetch(self.base_url + path, USER_AGENT):
             raise PermissionError("robots.txt が取得を許可していません")
-        return self.read(path)
+        return self.read(path, payload)
 
 
 class AtCoder(PublicHistorySource):
@@ -193,7 +206,107 @@ class Codeforces(PublicHistorySource):
         return list(contests.values())
 
 
-SOURCES = {"atcoder": AtCoder, "codeforces": Codeforces}
+class DMOJ(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_@.+-]{1,64}")
+    lowercase_handle = False
+
+    def __init__(self):
+        super().__init__("https://dmoj.ca")
+        self.contests = {}
+
+    def api(self, path):
+        response = json.loads(self.read_public("/api/v2/" + path))
+        data = response.get("data") if isinstance(response, dict) else None
+        if not isinstance(data, dict):
+            raise ValueError("DMOJ API の応答形式が不正です")
+        return data
+
+    def load_contests(self, keys):
+        for index in range(0, len(keys), 50):
+            batch = keys[index:index + 50]
+            page = 1
+            while True:
+                params = urlencode({"key": batch, "page": page}, doseq=True)
+                result = self.api("contests?" + params)
+                for row in result["objects"]:
+                    key = row["key"]
+                    self.contests[key] = contest_entry(key, row["name"], row["start_time"])
+                if not result["has_more"]:
+                    break
+                page += 1
+
+    def history(self, handle):
+        user = self.api("user/" + quote(handle, safe=""))["object"]
+        keys = list(dict.fromkeys(row["key"] for row in user["contests"]))
+        if not all(isinstance(key, str) and CONTEST_ID.fullmatch(key) for key in keys):
+            raise ValueError("DMOJ の大会IDが不正です")
+        self.load_contests([key for key in keys if key not in self.contests])
+        if any(key not in self.contests for key in keys):
+            raise ValueError("一部の DMOJ 大会の開催情報を取得できませんでした")
+        return [self.contests[key] for key in keys]
+
+
+class Eolymp(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+    graphql_path = "/spaces/00000000-0000-0000-0000-000000000000/graphql"
+
+    def __init__(self):
+        super().__init__("https://api.eolymp.com")
+
+    def query(self, query, **variables):
+        response = json.loads(self.read_public(self.graphql_path, {"query": query, "variables": variables}))
+        if not isinstance(response, dict) or response.get("errors") or not isinstance(response.get("data"), dict):
+            raise ValueError("Eolymp GraphQL の公開データを取得できませんでした")
+        return response["data"]
+
+    def history(self, handle):
+        member = self.query(
+            "query Member($handle: ID!) { member(id: $handle) { id } }",
+            handle=handle,
+        )["member"]
+        if not member or not isinstance(member.get("id"), str):
+            raise ValueError("Eolymp の公開ユーザーが見つかりません")
+        contests = {}
+        cursor = None
+        seen_cursors = set()
+        while True:
+            page = self.query("""
+                query History($member: ID!, $after: String) {
+                  performance(memberId: $member, first: 100, after: $after, sort: TIMESTAMP, order: DESC) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { contest { id slug name startsAt } }
+                  }
+                }
+            """, member=member["id"], after=cursor)["performance"]
+            for node in page["nodes"]:
+                contest = node["contest"]
+                if contest is not None:
+                    key = contest["slug"] or contest["id"]
+                    contests[key] = contest_entry(key, contest["name"], contest["startsAt"])
+            info = page["pageInfo"]
+            if not info["hasNextPage"]:
+                return list(contests.values())
+            cursor = info["endCursor"]
+            if not cursor or cursor in seen_cursors:
+                raise ValueError("Eolymp の履歴ページを最後まで取得できませんでした")
+            seen_cursors.add(cursor)
+
+
+CONTEST_ID = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def contest_entry(key, title, started_at):
+    if not isinstance(key, str) or not CONTEST_ID.fullmatch(key):
+        raise ValueError("大会IDが不正です")
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("大会名が不正です")
+    if not isinstance(started_at, str) or datetime.fromisoformat(started_at).tzinfo is None:
+        raise ValueError("大会の開催日時が不正です")
+    return {"id": key, "title": title.strip(), "started_at": started_at}
+
+
+SOURCES = {"atcoder": AtCoder, "codeforces": Codeforces, "dmoj": DMOJ, "eolymp": Eolymp}
 
 
 class Supabase:
@@ -243,7 +356,7 @@ def sync_site(supabase, site, only):
         fetched_at = datetime.now(timezone.utc).isoformat()
         try:
             contests = source.history(handle)
-        except (OSError, ValueError, OverflowError) as error:
+        except (OSError, ValueError, OverflowError, KeyError, TypeError) as error:
             print(f"{site}/{handle}: 取得失敗 ({error})", file=sys.stderr)
             if isinstance(error, PermissionError) or (
                 isinstance(error, HTTPError) and error.code in {401, 403, 429, 503}
@@ -267,12 +380,16 @@ def sync_site(supabase, site, only):
 def main():
     parser = argparse.ArgumentParser(description="登録済みハンドルの参加履歴を更新する")
     parser.add_argument("--site", choices=(*SOURCES, "all"), default="atcoder")
-    parser.add_argument("--handle", type=str.lower, help="指定した登録済みハンドルだけを更新する")
+    parser.add_argument("--handle", help="指定した登録済みハンドルだけを更新する")
     args = parser.parse_args()
-    if args.handle is not None and (
-        args.site == "all" or not SOURCES[args.site].handle_pattern.fullmatch(args.handle)
-    ):
-        parser.error("--handle は単一サイトの有効なハンドルを指定してください")
+    if args.handle is not None:
+        if args.site == "all":
+            parser.error("--handle は単一サイトを指定してください")
+        source_type = SOURCES[args.site]
+        if source_type.lowercase_handle:
+            args.handle = args.handle.lower()
+        if not source_type.handle_pattern.fullmatch(args.handle):
+            parser.error("--handle は有効なハンドルを指定してください")
 
     url = os.environ.get("SUPABASE_URL", "")
     key = os.environ.get("SUPABASE_SECRET_KEY", "")

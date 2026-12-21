@@ -120,10 +120,12 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
   pending: boolean;
   onSave: (handle: string | null) => Promise<boolean>;
 }) {
-  const { id, name, handlePattern, handleHelp, coverage } = site;
+  const { id, name, handlePattern, handleHelp, coverage, lowercaseHandle } = site;
   const [input, setInput] = useState(handle ?? '');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const trimmed = input.trim();
+  const value = lowercaseHandle ? trimmed.toLowerCase() : trimmed;
 
   async function save(value: string | null) {
     setError('');
@@ -139,7 +141,6 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const value = input.trim().toLowerCase();
     if (!handlePattern.test(value)) {
       setNotice('');
       setError(handleHelp);
@@ -170,13 +171,13 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
       />
       <p id={`${id}-handle-help`} className="text-sm text-gray-700">
         登録したハンドルと、{coverage}が公開プロフィールに表示されます。
-        ハンドルは小文字で保存され、参加履歴は定期更新で反映されます。
+        {lowercaseHandle && 'ハンドルは小文字で保存されます。'}参加履歴は定期更新で反映されます。
       </p>
       {error && <p role="alert" className="text-red-700">{error}</p>}
       {notice && <p role="status">{notice}</p>}
       <div className="flex flex-wrap gap-3">
         <button type="submit" className={actionClass}
-          disabled={pending || input.trim().toLowerCase() === handle}>
+          disabled={pending || value === handle}>
           {handle ? '変更して公開' : '登録して公開'}
         </button>
         {handle && (

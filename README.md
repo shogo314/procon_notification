@@ -81,3 +81,11 @@ python3 scripts/sync_atcoder_history.py --site codeforces --handle <登録済み
 
 公開プロフィールで Rated 大会が表示されたら、既存の定期タスクのコマンドに `--site all` を追加します。
 Codeforces の開催日は公式大会一覧と既存の大会データで照合し、どちらにも日時がない大会は「開催日不明」と表示します。
+
+### DMOJ と Eolymp の参加履歴
+
+[DMOJ と Eolymp 対応の SQL](supabase/migrations/20261221004000_dmoj_eolymp_history.sql) を追加で適用します。
+`/me` で各サイトのユーザー名を登録できます。DMOJ は終了済み公開大会への本参加、Eolymp は Rated 大会が対象です。
+既存の更新コマンドに `--site all` を指定すると、登録された全サイトが更新対象になります。
+手動で1ユーザー分を確認する場合は `--site dmoj --handle <ユーザー名>` または
+`--site eolymp --handle <ユーザー名>` を指定します。
