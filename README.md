@@ -92,3 +92,10 @@ Codeforces の開催日は公式大会一覧と既存の大会データで照合
 
 公開プロフィールで全サイトの履歴を開催日時順に表示するには、
 [参加履歴一覧の SQL](supabase/migrations/20261221005000_public_contest_timeline.sql) を追加で適用します。
+
+### ShareOJ の参加履歴
+
+[ShareOJ 対応の SQL](supabase/migrations/20261221006000_shareoj_history.sql) を追加で適用します。
+`/me` で ShareOJ ハンドルを登録すると、公開ユーザー統計の大会履歴を定期ジョブで取り込みます。
+ShareOJ 側で履歴を非公開にした場合は、次回の更新でプロフィールから大会履歴を外します。
+手動確認には `python3 scripts/sync_atcoder_history.py --site shareoj --handle <ハンドル>` を使います。

@@ -293,6 +293,31 @@ class Eolymp(PublicHistorySource):
             seen_cursors.add(cursor)
 
 
+class ShareOJ(PublicHistorySource):
+    handle_pattern = re.compile(r"[a-z][a-z0-9_]{2,19}")
+
+    def __init__(self):
+        super().__init__("https://api.share-oj.net")
+
+    def history(self, handle):
+        path = f"/users/{quote(handle, safe='')}/statistics"
+        data = json.loads(self.read_public(path))
+        if not isinstance(data, dict) or type(data.get("historyVisible")) is not bool:
+            raise ValueError("ShareOJ の公開履歴の設定を確認できませんでした")
+        if not data["historyVisible"]:
+            return []
+        rows = data["contests"]
+        if rows is None:
+            return []
+        if not isinstance(rows, list):
+            raise ValueError("ShareOJ の公開大会履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            key = row["id"]
+            contests[key] = contest_entry(key, row["title"], row["startsAt"])
+        return list(contests.values())
+
+
 CONTEST_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -306,7 +331,7 @@ def contest_entry(key, title, started_at):
     return {"id": key, "title": title.strip(), "started_at": started_at}
 
 
-SOURCES = {"atcoder": AtCoder, "codeforces": Codeforces, "dmoj": DMOJ, "eolymp": Eolymp}
+SOURCES = {"atcoder": AtCoder, "codeforces": Codeforces, "dmoj": DMOJ, "eolymp": Eolymp, "shareoj": ShareOJ}
 
 
 class Supabase:
