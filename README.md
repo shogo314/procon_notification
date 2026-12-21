@@ -89,3 +89,6 @@ Codeforces の開催日は公式大会一覧と既存の大会データで照合
 既存の更新コマンドに `--site all` を指定すると、登録された全サイトが更新対象になります。
 手動で1ユーザー分を確認する場合は `--site dmoj --handle <ユーザー名>` または
 `--site eolymp --handle <ユーザー名>` を指定します。
+
+公開プロフィールで全サイトの履歴を開催日時順に表示するには、
+[参加履歴一覧の SQL](supabase/migrations/20261221005000_public_contest_timeline.sql) を追加で適用します。

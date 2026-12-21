@@ -1,7 +1,6 @@
 export type ContestHistorySite = {
   id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp';
   name: string;
-  heading: string;
   coverage: string;
   handlePattern: RegExp;
   lowercaseHandle?: boolean;
@@ -14,7 +13,6 @@ export const contestHistorySites: ContestHistorySite[] = [
   {
     id: 'atcoder',
     name: 'AtCoder',
-    heading: 'AtCoder 参加履歴',
     coverage: 'AtCoder の公開成績表に載る大会一覧',
     lowercaseHandle: true,
     handlePattern: /^[a-z0-9_]{1,64}$/,
@@ -25,7 +23,6 @@ export const contestHistorySites: ContestHistorySite[] = [
   {
     id: 'codeforces',
     name: 'Codeforces',
-    heading: 'Codeforces の Rated 参加履歴',
     coverage: 'Codeforces の Rated 大会一覧',
     lowercaseHandle: true,
     handlePattern: /^(?!\.\.?$)[a-z0-9_.-]{1,64}$/,
@@ -36,7 +33,6 @@ export const contestHistorySites: ContestHistorySite[] = [
   {
     id: 'dmoj',
     name: 'DMOJ',
-    heading: 'DMOJ 参加履歴',
     coverage: 'DMOJ の終了済み公開大会への本参加履歴',
     handlePattern: /^(?!\.\.?$)[A-Za-z0-9_@.+-]{1,64}$/,
     handleHelp: 'DMOJ のユーザーページにあるユーザー名を入力してください。',
@@ -46,7 +42,6 @@ export const contestHistorySites: ContestHistorySite[] = [
   {
     id: 'eolymp',
     name: 'Eolymp',
-    heading: 'Eolymp の Rated 参加履歴',
     coverage: 'Eolymp の Rated 大会一覧',
     handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
     handleHelp: 'Eolymp のユーザーページにあるユーザー名を入力してください。',
