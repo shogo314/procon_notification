@@ -67,3 +67,17 @@ Next.js が静的ファイルを `out/` に生成します。Cloudflare Pages �
 更新ジョブは AtCoder の公開成績表からアルゴリズム・ヒューリスティックの両方を取得し、5秒以上間隔を空けます。
 各ハンドルについて両方を取得できたときに Supabase に反映します。失敗時は前回の成功データを表示します。
 同じハンドルを登録したプロフィール間では履歴データを共有します。
+
+### Codeforces の Rated 参加履歴
+
+[複数サイト対応の SQL](supabase/migrations/20261221002000_contest_history_sites.sql) と
+[登録済みアカウント一覧の SQL](supabase/migrations/20261221003000_list_own_contest_links.sql) を順に適用します。
+既存の AtCoder 履歴と登録は移行されます。`/me` で Codeforces ハンドルを登録したあと、
+同じ Supabase 設定と Python 環境で次を実行します。
+
+```sh
+python3 scripts/sync_atcoder_history.py --site codeforces --handle <登録済みハンドル>
+```
+
+公開プロフィールで Rated 大会が表示されたら、既存の定期タスクのコマンドに `--site all` を追加します。
+Codeforces の開催日は公式大会一覧と既存の大会データで照合し、どちらにも日時がない大会は「開催日不明」と表示します。

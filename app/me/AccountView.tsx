@@ -11,7 +11,7 @@ import {
   profileUrl,
   type Profile,
 } from '@/lib/profiles';
-import AtCoderLinkForm from './AtCoderLinkForm';
+import ContestAccounts from './ContestAccountForm';
 
 const actionClass = 'rounded border border-gray-400 px-4 py-2 hover:bg-gray-100 disabled:opacity-50';
 
@@ -202,7 +202,7 @@ function ProfileForm() {
           {profile && <Link href={profileUrl(profile.id)} className="text-blue-700 underline">公開プロフィール</Link>}
         </div>
       </form>
-      {profile && <AtCoderLinkForm />}
+      {profile && <ContestAccounts />}
     </>
   );
 }

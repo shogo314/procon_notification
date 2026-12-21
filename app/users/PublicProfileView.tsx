@@ -3,7 +3,8 @@
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { getProfilesClient, type Profile } from '@/lib/profiles';
-import AtCoderHistory from './AtCoderHistory';
+import { contestHistorySites } from '@/lib/contestHistorySites';
+import ContestHistory from './ContestHistory';
 
 export default function PublicProfileView() {
   const id = useSearchParams().get('id');
@@ -53,7 +54,7 @@ function PublicProfile({ id }: { id: string }) {
           <dd>{profile.id}</dd>
         </div>
       </dl>
-      <AtCoderHistory profileId={profile.id} />
+      {contestHistorySites.map((site) => <ContestHistory key={site.id} site={site} profileId={profile.id} />)}
     </>
   );
 }
