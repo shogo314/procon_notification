@@ -99,3 +99,38 @@ Codeforces の開催日は公式大会一覧と既存の大会データで照合
 `/me` で ShareOJ ハンドルを登録すると、公開ユーザー統計の大会履歴を定期ジョブで取り込みます。
 ShareOJ 側で履歴を非公開にした場合は、次回の更新でプロフィールから大会履歴を外します。
 手動確認には `python3 scripts/sync_atcoder_history.py --site shareoj --handle <ハンドル>` を使います。
+
+公開プロフィールの日別ヒートマップと週別グラフには、
+[参加回数の集計用 SQL](supabase/migrations/20261222000000_public_contest_activity.sql) と
+[過去の集計期間を表示する SQL](supabase/migrations/20261222001000_public_contest_activity_periods.sql) を適用します。
+
+### UOJ の Rated 参加履歴
+
+[UOJ 対応の SQL](supabase/migrations/20261222002000_uoj_history.sql) を追加で適用します。
+`/me` で UOJ のユーザー名を登録すると、公開レート推移に載る大会を定期ジョブで取り込みます。
+大会の開始日時は公開大会一覧と照合します。
+手動確認には `python3 scripts/sync_atcoder_history.py --site uoj --handle <ハンドル>` を使います。
+
+### Nowcoder（牛客）の Rated 参加履歴
+
+[Nowcoder 対応の SQL](supabase/migrations/20261222003000_nowcoder_history.sql) を追加で適用します。
+`/me` に競技プロフィールのURLにある数値ユーザーIDを登録すると、公開レート履歴を定期ジョブで取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site nowcoder --handle <ユーザーID>` を使います。
+
+### TLX（TOKI）の参加履歴
+
+[TLX 対応の SQL](supabase/migrations/20261222004000_tlx_history.sql) を追加で適用します。
+`/me` で TLX のユーザー名を登録すると、公開コンテスト履歴から Rated・Unrated の大会を取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site tlx --handle <ユーザー名>` を使います。
+
+### DOJ の参加履歴
+
+[DOJ 対応の SQL](supabase/migrations/20261222005000_doj_history.sql) を追加で適用します。
+`/me` で DOJ のユーザー名を登録すると、公式 API から終了済みの公開大会への参加履歴を取り込みます。招待制大会は対象外です。
+手動確認には `python3 scripts/sync_atcoder_history.py --site doj --handle <ユーザー名>` を使います。
+
+### SamCoding の Rated 参加履歴
+
+[SamCoding 対応の SQL](supabase/migrations/20261222006000_samcoding_history.sql) を追加で適用します。
+`/me` で SamCoding のユーザー名を登録すると、公開レート履歴に載る Rated 大会を取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site samcoding --handle <ユーザー名>` を使います。

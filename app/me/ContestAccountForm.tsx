@@ -120,7 +120,7 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
   pending: boolean;
   onSave: (handle: string | null) => Promise<boolean>;
 }) {
-  const { id, name, handlePattern, handleHelp, coverage, lowercaseHandle } = site;
+  const { id, name, handlePattern, handleHelp, coverage, lowercaseHandle, identifierLabel = 'ハンドル' } = site;
   const [input, setInput] = useState(handle ?? '');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -131,12 +131,12 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
     setError('');
     setNotice('');
     if (!await onSave(value)) {
-      setError(`${name} ハンドルを更新できませんでした。もう一度お試しください。`);
+      setError(`${name} ${identifierLabel}を更新できませんでした。もう一度お試しください。`);
       return;
     }
 
     setInput(value ?? '');
-    setNotice(value ? `${name} ハンドルを登録しました。` : `${name} ハンドルの登録を解除しました。`);
+    setNotice(value ? `${name} ${identifierLabel}を登録しました。` : `${name} ${identifierLabel}の登録を解除しました。`);
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -151,7 +151,7 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
 
   return (
     <form onSubmit={submit} className="space-y-3">
-      <label htmlFor={`${id}-handle`} className="block font-semibold">{name} ハンドル</label>
+      <label htmlFor={`${id}-handle`} className="block font-semibold">{name} {identifierLabel}</label>
       <input
         id={`${id}-handle`}
         type="text"
@@ -170,7 +170,7 @@ function ContestAccountForm({ site, handle, pending, onSave }: {
         disabled={pending}
       />
       <p id={`${id}-handle-help`} className="text-sm text-gray-700">
-        登録したハンドルと、{coverage}が公開プロフィールに表示されます。
+        登録した{identifierLabel}と、{coverage}が公開プロフィールに表示されます。
         {lowercaseHandle && 'ハンドルは小文字で保存されます。'}参加履歴は定期更新で反映されます。
       </p>
       {error && <p role="alert" className="text-red-700">{error}</p>}

@@ -318,6 +318,182 @@ class ShareOJ(PublicHistorySource):
         return list(contests.values())
 
 
+class UOJ(PublicHistorySource):
+    handle_pattern = re.compile(r"[A-Za-z0-9_]{1,64}")
+    lowercase_handle = False
+    contest_row = re.compile(
+        r'<a href="/contest/([0-9]+)">[^<]+</a>.*?'
+        r'https://www\.timeanddate\.com/worldclock/fixedtime\.html\?iso=([0-9]{8}T[0-9]{4})',
+        re.S,
+    )
+    beijing = timezone(timedelta(hours=8))
+
+    def __init__(self):
+        super().__init__("https://uoj.ac")
+        path = Path(__file__).resolve().parents[1] / "data/contest/uoj.json"
+        with path.open(encoding="utf-8") as source:
+            self.start_times = {key: contest["start"] for key, contest in json.load(source).items()}
+        self.archive_page = 1
+
+    def load_archive(self, keys):
+        while self.archive_page is not None and any(key not in self.start_times for key in keys):
+            page = self.archive_page
+            html = self.read_public("/contests?" + urlencode({"page": page}))
+            rows = list(self.contest_row.finditer(html))
+            if not rows:
+                raise ValueError("UOJ の大会一覧を読み取れません")
+            for match in rows:
+                key, value = match.groups()
+                started_at = datetime.strptime(value, "%Y%m%dT%H%M").replace(tzinfo=self.beijing)
+                self.start_times[key] = started_at.isoformat()
+            self.archive_page = page + 1 if f'href="/contests?page={page + 1}"' in html else None
+
+    def history(self, handle):
+        html = self.read_public("/user/profile/" + quote(handle, safe=""))
+        marker = re.search(r"\bvar\s+rating_data\s*=\s*", html)
+        if not marker:
+            raise ValueError("UOJ の公開レート履歴を読み取れません")
+        series, _ = json.JSONDecoder().raw_decode(html[marker.end():])
+        if not isinstance(series, list) or not all(isinstance(rows, list) for rows in series):
+            raise ValueError("UOJ のレート履歴の形式が不正です")
+        titles = {}
+        for rows in series:
+            for row in rows:
+                if not isinstance(row, list) or len(row) < 4:
+                    raise ValueError("UOJ のレート履歴の大会行が不正です")
+                key, title = str(row[2]), row[3]
+                if not re.fullmatch(r"[1-9][0-9]*", key) or not isinstance(title, str) or not title.strip():
+                    raise ValueError("UOJ の大会IDまたは大会名が不正です")
+                titles[key] = title.strip()
+        self.load_archive(titles)
+        return [{"id": key, "title": title, "started_at": self.start_times.get(key)} for key, title in titles.items()]
+
+
+class Nowcoder(PublicHistorySource):
+    handle_pattern = re.compile(r"[1-9][0-9]{0,18}")
+
+    def __init__(self):
+        super().__init__("https://ac.nowcoder.com")
+
+    def history(self, handle):
+        path = "/acm/contest/rating-history?" + urlencode({"uid": handle})
+        response = json.loads(self.read_public(path))
+        if not isinstance(response, dict) or response.get("code") != 0:
+            raise ValueError("牛客の公開レート履歴を取得できませんでした")
+        rows = response.get("data")
+        if not isinstance(rows, list):
+            raise ValueError("牛客の公開レート履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest_id = row["contestId"]
+            start_ms = row["time"]
+            if type(contest_id) is not int or contest_id <= 0 or type(start_ms) is not int or start_ms <= 0:
+                raise ValueError("牛客の大会IDまたは開催日時が不正です")
+            key = str(contest_id)
+            started_at = datetime.fromtimestamp(start_ms / 1000, timezone.utc).isoformat()
+            contests[key] = contest_entry(key, row["contestName"], started_at)
+        return list(contests.values())
+
+
+class TLX(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+
+    def __init__(self):
+        super().__init__("https://api.tlx.toki.id")
+
+    def history(self, handle):
+        path = "/v2/contest-history/public?" + urlencode({"username": handle})
+        response = json.loads(self.read_public(path))
+        if not isinstance(response, dict):
+            raise ValueError("TLX の公開大会履歴の形式が不正です")
+        rows = response.get("data")
+        metadata = response.get("contestsMap")
+        if not isinstance(rows, list) or not isinstance(metadata, dict):
+            raise ValueError("TLX の公開大会履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest = metadata[row["contestJid"]]
+            start_ms = contest["beginTime"]
+            if type(start_ms) is not int or start_ms <= 0:
+                raise ValueError("TLX の大会開催日時が不正です")
+            key = contest["slug"]
+            started_at = datetime.fromtimestamp(start_ms / 1000, timezone.utc).isoformat()
+            contests[key] = contest_entry(key, contest["name"], started_at)
+        return list(contests.values())
+
+
+class DOJ(PublicHistorySource):
+    handle_pattern = re.compile(r"[A-Za-z0-9_]{1,64}")
+    lowercase_handle = False
+
+    def __init__(self):
+        super().__init__("https://doj.kr")
+
+    def history(self, handle):
+        path = f"/api/v1/users/{quote(handle, safe='')}/contest-participations"
+        contests = {}
+        cursors = set()
+        query = {"limit": 100}
+        while True:
+            response = json.loads(self.read_public(f"{path}?{urlencode(query)}"))
+            rows = response["participations"]
+            cursor = response["nextCursor"]
+            if not isinstance(rows, list):
+                raise ValueError("DOJ の公開大会履歴の形式が不正です")
+            for row in rows:
+                contest = row["contest"]
+                if contest["visibility"] != "PUBLIC" or contest["status"] != "ENDED":
+                    continue
+                if not row["startedAt"] or not row["finishedAt"]:
+                    continue
+                key = contest["slug"]
+                contests[key] = contest_entry(key, contest["title"], contest["startAt"])
+            if cursor is None:
+                return list(contests.values())
+            if not isinstance(cursor, str) or not cursor or cursor in cursors:
+                raise ValueError("DOJ のページ分割カーソルが不正です")
+            cursors.add(cursor)
+            query["cursor"] = cursor
+
+
+class SamCoding(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+    start_time = re.compile(
+        r"<th>\s*(?:Boshlanish vaqti|Start time|Время начала)\s*</th>"
+        r'\s*<td>\s*<span\b[^>]*\bdata-datetime="([^"]+)"'
+    )
+
+    def __init__(self):
+        super().__init__("https://samcoding.uz")
+        path = Path(__file__).resolve().parents[1] / "data/contest/samcoding.json"
+        with path.open(encoding="utf-8") as source:
+            self.start_times = {key: contest["start"] for key, contest in json.load(source).items()}
+
+    def history(self, handle):
+        path = f"/profile/{quote(handle, safe='')}/rating-history"
+        rows = json.loads(self.read_public(path))
+        if not isinstance(rows, list):
+            raise ValueError("SamCoding の公開レート履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest_id = row["contest_id"]
+            if type(contest_id) is not int or contest_id <= 0:
+                raise ValueError("SamCoding の大会IDが不正です")
+            key = str(contest_id)
+            started_at = self.start_times.get(key)
+            if started_at is None:
+                overview = self.read_public(f"/contests/{key}")
+                match = self.start_time.search(overview)
+                if not match:
+                    raise ValueError(f"SamCoding の大会 {key} の開始時刻を読み取れません")
+                started_at = match[1]
+            contests[key] = contest_entry(key, row["contest"], started_at)
+            self.start_times[key] = started_at
+        return list(contests.values())
+
+
 CONTEST_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -331,7 +507,18 @@ def contest_entry(key, title, started_at):
     return {"id": key, "title": title.strip(), "started_at": started_at}
 
 
-SOURCES = {"atcoder": AtCoder, "codeforces": Codeforces, "dmoj": DMOJ, "eolymp": Eolymp, "shareoj": ShareOJ}
+SOURCES = {
+    "atcoder": AtCoder,
+    "codeforces": Codeforces,
+    "dmoj": DMOJ,
+    "eolymp": Eolymp,
+    "shareoj": ShareOJ,
+    "uoj": UOJ,
+    "nowcoder": Nowcoder,
+    "tlx": TLX,
+    "doj": DOJ,
+    "samcoding": SamCoding,
+}
 
 
 class Supabase:

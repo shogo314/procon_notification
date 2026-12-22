@@ -1,10 +1,11 @@
 export type ContestHistorySite = {
-  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj';
+  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj' | 'uoj' | 'nowcoder' | 'tlx' | 'doj' | 'samcoding';
   name: string;
   coverage: string;
   handlePattern: RegExp;
   lowercaseHandle?: boolean;
   handleHelp: string;
+  identifierLabel?: string;
   profileUrl: (handle: string) => string;
   contestUrl: (id: string) => string;
 };
@@ -57,5 +58,51 @@ export const contestHistorySites: ContestHistorySite[] = [
     handleHelp: 'ShareOJ ハンドルは英字で始まる3〜20文字の半角英数字かアンダースコアです。',
     profileUrl: (handle) => `https://www.share-oj.net/users/${encodeURIComponent(handle)}`,
     contestUrl: (id) => `https://www.share-oj.net/contests/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'uoj',
+    name: 'UOJ',
+    coverage: 'UOJ の公開レート推移に載る Rated 大会一覧',
+    handlePattern: /^[A-Za-z0-9_]{1,64}$/,
+    handleHelp: 'UOJ のユーザー名を半角英数字とアンダースコアで入力してください。',
+    profileUrl: (handle) => `https://uoj.ac/user/profile/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://uoj.ac/contest/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'nowcoder',
+    name: 'Nowcoder',
+    coverage: 'Nowcoder（牛客）の公開レート履歴に載る Rated 大会一覧',
+    handlePattern: /^[1-9][0-9]{0,18}$/,
+    handleHelp: '牛客の競技プロフィールURLにある数字のユーザーIDを入力してください。',
+    identifierLabel: 'ユーザーID',
+    profileUrl: (handle) => `https://ac.nowcoder.com/acm/contest/profile/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://ac.nowcoder.com/acm/contest/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'tlx',
+    name: 'TLX',
+    coverage: 'TLX（TOKI）の公開コンテスト履歴に載る大会一覧',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'TLX の公開プロフィールにあるユーザー名を入力してください。',
+    profileUrl: (handle) => `https://tlx.toki.id/profiles/${encodeURIComponent(handle)}/contest-history`,
+    contestUrl: (id) => `https://tlx.toki.id/contests/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'doj',
+    name: 'DOJ',
+    coverage: 'DOJ の終了済み公開大会への参加履歴',
+    handlePattern: /^[A-Za-z0-9_]{1,64}$/,
+    handleHelp: 'DOJ のユーザー名を大文字・小文字も含めて入力してください。',
+    profileUrl: (handle) => `https://doj.kr/ja/user/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://doj.kr/ja/contests/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'samcoding',
+    name: 'SamCoding',
+    coverage: 'SamCoding の公開レート履歴に載る Rated 大会一覧',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'SamCoding の公開プロフィールにあるユーザー名を入力してください。',
+    profileUrl: (handle) => `https://samcoding.uz/profile/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://samcoding.uz/contests/${encodeURIComponent(id)}`,
   },
 ];

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { getProfilesClient } from '@/lib/profiles';
 import { contestHistorySites, type ContestHistorySite } from '@/lib/contestHistorySites';
+import ContestActivity from './ContestActivity';
 
 type SiteId = ContestHistorySite['id'];
 type HistoryAccount = { site: SiteId; handle: string; refreshed_at: string | null };
@@ -76,7 +77,7 @@ export default function ContestHistory({ profileId }: { profileId: string }) {
             </select>
           </div>
           <details open={filter ? true : undefined} key={filter} className="text-sm text-gray-700">
-            <summary className="cursor-pointer">登録ハンドルと取得範囲（本人確認なし）</summary>
+            <summary className="cursor-pointer">登録アカウントと取得範囲（本人確認なし）</summary>
             <ul className="mt-2 space-y-2">
               {activeAccounts.map((account) => {
                 const site = sites.get(account.site);
@@ -97,6 +98,9 @@ export default function ContestHistory({ profileId }: { profileId: string }) {
             </ul>
           </details>
         </>
+      )}
+      {activeAccounts.some((account) => account.refreshed_at) && (
+        <ContestActivity key={filter} profileId={profileId} site={filter || null} />
       )}
       {error ? <p className="text-red-700" role="alert">参加履歴を読み込めませんでした。</p>
         : !page ? <p role="status">参加履歴を読み込んでいます…</p>
