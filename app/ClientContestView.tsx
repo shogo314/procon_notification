@@ -178,10 +178,12 @@ function ContestTable({
                 return (
                   <tr key={contest.id} className="hover:bg-gray-50">
                     <td className="px-4 py-2 border whitespace-nowrap">
-                      {formatInTimeZone(targetTime, timeZone, 'yyyy-MM-dd HH:mm', { locale })}
+                      {contest.scheduleDates
+                        ? `${contest.scheduleDates.start}〜${contest.scheduleDates.end}（公式日程）`
+                        : formatInTimeZone(targetTime, timeZone, 'yyyy-MM-dd HH:mm', { locale })}
                     </td>
                     <td className="px-4 py-2 border whitespace-nowrap">
-                      <TimeUntil target={targetTime} locale={locale} />
+                      {contest.scheduleDates ? '—' : <TimeUntil target={targetTime} locale={locale} />}
                     </td>
                     <td className="px-4 py-2 border">{durationMin} 分</td>
                     <td className="px-4 py-2 border">
@@ -197,7 +199,7 @@ function ContestTable({
                     <td className="px-4 py-2 border">{contest.resource}</td>
                     {timeTarget === 'start' && (
                       <td className="px-4 py-2 border whitespace-nowrap">
-                        <AnnouncementButtons contest={contest} contests={contests} />
+                        {contest.scheduleDates ? '—' : <AnnouncementButtons contest={contest} contests={contests} />}
                       </td>
                     )}
                   </tr>

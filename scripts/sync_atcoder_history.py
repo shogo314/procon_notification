@@ -7,6 +7,7 @@ import os
 import re
 import sys
 import time
+from html import unescape
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -528,6 +529,123 @@ class KEP(PublicHistorySource):
         return list(contests.values())
 
 
+class RoboContest(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+    page_data = re.compile(r'<script\b[^>]*\bdata-page="robo-app"[^>]*>(.*?)</script>', re.S)
+
+    def __init__(self):
+        super().__init__("https://robocontest.uz")
+        self.start_times = {}
+
+    def read_props(self, path, component):
+        match = self.page_data.search(self.read_public(path))
+        if not match:
+            raise ValueError("RoboContest の公開ページデータが見つかりません")
+        page = json.loads(match[1])
+        if page["component"] != component:
+            raise ValueError("RoboContest から予期しないページが返されました")
+        return page["props"]
+
+    def history(self, handle):
+        path = f"/profile/{quote(handle, safe='')}"
+        rows = self.read_props(path, "Profile/Show")["ratingHistory"]
+        if not isinstance(rows, list):
+            raise ValueError("RoboContest の公開レート履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest = row["contest"]
+            contest_id = contest["id"]
+            if type(contest_id) is not int or contest_id <= 0:
+                raise ValueError("RoboContest の大会IDが不正です")
+            key = str(contest_id)
+            started_at = self.start_times.get(key)
+            if started_at is None:
+                detail = self.read_props(f"/olympiads/{key}", "Contest/Show")["olympiad"]
+                if detail["id"] != contest_id:
+                    raise ValueError("RoboContest の大会IDが履歴と一致しません")
+                started_at = detail["startTime"]
+            contests[key] = contest_entry(key, contest["name"], started_at)
+            self.start_times[key] = started_at
+        return list(contests.values())
+
+
+class Topcoder(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+    srm_row = re.compile(
+        r'<tr>\s*<td>\d+</td>\s*<td>[^<]*</td>\s*<td>([^<]+)</td>'
+        r'\s*<td><a href="/topcoder/srm/round/(\d+)/div/1"'
+    )
+
+    def __init__(self):
+        super().__init__("https://api.topcoder.com")
+        self.srm_titles = None
+
+    def history(self, handle):
+        path = f"/v6/members/{quote(handle, safe='')}/stats/history"
+        records = json.loads(self.read_public(path))
+        if not isinstance(records, list):
+            raise ValueError("Topcoder の公開レート履歴の形式が不正です")
+        contests = {}
+        for record in records:
+            if record["handle"].casefold() != handle.casefold():
+                raise ValueError("Topcoder の応答のユーザー名が一致しません")
+            tracks = record.get("DATA_SCIENCE", {})
+            for track in ("SRM", "MARATHON_MATCH"):
+                rows = tracks.get(track, {}).get("history", [])
+                if not isinstance(rows, list):
+                    raise ValueError("Topcoder の大会履歴の形式が不正です")
+                if track == "SRM" and rows and self.srm_titles is None:
+                    archive = PublicHistorySource("https://competitiveprogramming.info")
+                    html = archive.read_public("/topcoder/srm")
+                    self.srm_titles = {key: unescape(title).strip() for title, key in self.srm_row.findall(html)}
+                    if not self.srm_titles:
+                        raise ValueError("Topcoder の SRM 一覧を読み取れません")
+                for row in rows:
+                    contest_id = row["challengeId"]
+                    if type(contest_id) not in (int, str) or not CONTEST_ID.fullmatch(str(contest_id)):
+                        raise ValueError("Topcoder の大会IDが不正です")
+                    key = str(contest_id)
+                    if track == "SRM":
+                        title = self.srm_titles.get(key) or f"SRM (Round ID {key})"
+                        key = f"srm-{key}"
+                    else:
+                        title = row.get("challengeName") or f"Marathon Match ({key})"
+                    date_ms = row["date"]
+                    if type(date_ms) is not int or date_ms <= 0:
+                        raise ValueError("Topcoder の大会日付が不正です")
+                    date = datetime.fromtimestamp(date_ms / 1000, timezone.utc).isoformat()
+                    contests[key] = contest_entry(key, title, date)
+        return list(contests.values())
+
+
+class CodeAny(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+    rating_history = re.compile(r'<script\b[^>]*\bid="profile-rating-history"[^>]*>(.*?)</script>', re.S)
+
+    def __init__(self):
+        super().__init__("https://codeany.org")
+
+    def history(self, handle):
+        page = self.read_public(f"/en/users/{quote(handle, safe='')}")
+        match = self.rating_history.search(page)
+        if not match:
+            raise ValueError("CodeAny の公開レート履歴が見つかりません")
+        rows = json.loads(match[1])
+        if not isinstance(rows, list):
+            raise ValueError("CodeAny の公開レート履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest_id = row["competition_id"]
+            if type(contest_id) is not int or contest_id <= 0:
+                raise ValueError("CodeAny の大会IDが不正です")
+            key = str(contest_id)
+            contests[key] = contest_entry(key, row["contest"], row["date"])
+        return list(contests.values())
+
+
 CONTEST_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -553,6 +671,9 @@ SOURCES = {
     "doj": DOJ,
     "samcoding": SamCoding,
     "kep": KEP,
+    "robocontest": RoboContest,
+    "topcoder": Topcoder,
+    "codeany": CodeAny,
 }
 
 

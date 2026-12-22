@@ -1,5 +1,5 @@
 export type ContestHistorySite = {
-  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj' | 'uoj' | 'nowcoder' | 'tlx' | 'doj' | 'samcoding' | 'kep';
+  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj' | 'uoj' | 'nowcoder' | 'tlx' | 'doj' | 'samcoding' | 'kep' | 'robocontest' | 'topcoder' | 'codeany';
   name: string;
   coverage: string;
   handlePattern: RegExp;
@@ -113,5 +113,34 @@ export const contestHistorySites: ContestHistorySite[] = [
     handleHelp: 'KEP.uz の公開プロフィールにあるユーザー名を入力してください。',
     profileUrl: (handle) => `https://kep.uz/users/${encodeURIComponent(handle)}#ratings`,
     contestUrl: (id) => `https://kep.uz/contests/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'robocontest',
+    name: 'RoboContest',
+    coverage: 'RoboContest の公開レート履歴に載る Rated 大会一覧',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'RoboContest の公開プロフィールにあるユーザー名を入力してください。',
+    profileUrl: (handle) => `https://robocontest.uz/profile/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://robocontest.uz/olympiads/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'topcoder',
+    name: 'Topcoder',
+    coverage: 'Topcoder の公開レート履歴に載る SRM と Marathon Match',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'Topcoder の公開プロフィールにあるハンドルを入力してください。',
+    profileUrl: (handle) => `https://profiles.topcoder.com/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => id.startsWith('srm-')
+      ? `https://competitiveprogramming.info/topcoder/srm/round/${encodeURIComponent(id.slice(4))}`
+      : `https://www.topcoder.com/challenges/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'codeany',
+    name: 'CodeAny',
+    coverage: 'CodeAny の公開レート履歴に載る Rated 大会一覧',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'CodeAny の公開プロフィールにあるユーザー名を入力してください。',
+    profileUrl: (handle) => `https://codeany.org/en/users/${encodeURIComponent(handle)}`,
+    contestUrl: (id) => `https://codeany.org/en/competition/${encodeURIComponent(id)}/overview`,
   },
 ];

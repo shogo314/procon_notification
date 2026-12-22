@@ -61,5 +61,23 @@
     "start": "2026-07-19T14:30:00+00:00",
     "end": "2026-07-19T17:00:00+00:00",
     "duration": 9000
+  },
+  "4286": {
+    "resource": "robocontest.uz",
+    "id": "4286",
+    "event": "Xayr, 2026! | Round 115",
+    "href": "https://robocontest.uz/contests/4286",
+    "start": "2026-12-30T14:30:00+00:00",
+    "end": "2026-12-30T17:00:00+00:00",
+    "duration": 9000
+  },
+  "4287": {
+    "resource": "robocontest.uz",
+    "id": "4287",
+    "event": "Salom, 2027! | Round 116",
+    "href": "https://robocontest.uz/contests/4287",
+    "start": "2027-01-04T14:30:00+00:00",
+    "end": "2027-01-04T17:00:00+00:00",
+    "duration": 9000
   }
 }

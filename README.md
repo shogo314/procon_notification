@@ -140,3 +140,22 @@ ShareOJ 側で履歴を非公開にした場合は、次回の更新でプロフ
 [KEP.uz 対応の SQL](supabase/migrations/20261222007000_kep_history.sql) を追加で適用します。
 `/me` で KEP.uz のユーザー名を登録すると、公開レート履歴に載る競技プログラミング大会を取り込みます。
 手動確認には `python3 scripts/sync_atcoder_history.py --site kep --handle <ユーザー名>` を使います。
+
+### RoboContest の Rated 参加履歴
+
+[RoboContest 対応の SQL](supabase/migrations/20261222008000_robocontest_history.sql) を追加で適用します。
+`/me` で RoboContest のユーザー名を登録すると、公開レート履歴に載る Rated 大会を取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site robocontest --handle <ユーザー名>` を使います。
+
+### Topcoder の Rated 参加履歴
+
+[Topcoder 対応の SQL](supabase/migrations/20261222009000_topcoder_history.sql) を追加で適用します。
+`/me` で Topcoder のハンドルを登録すると、公開レート履歴から SRM と Marathon Match を取り込みます。
+表示と集計には API の履歴日付を使い、SRM の大会名とリンクは competitiveprogramming.info の大会一覧を参照します。
+手動確認には `python3 scripts/sync_atcoder_history.py --site topcoder --handle <ハンドル>` を使います。
+
+### CodeAny の Rated 参加履歴
+
+[CodeAny 対応の SQL](supabase/migrations/20261222010000_codeany_history.sql) を追加で適用します。
+`/me` で CodeAny のユーザー名を登録すると、公開プロフィールのレート履歴に載る Rated 大会を取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site codeany --handle <ユーザー名>` を使います。
