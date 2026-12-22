@@ -610,5 +610,14 @@
     "start": "2026-12-20T01:00:00+00:00",
     "end": "2026-12-27T01:00:00+00:00",
     "duration": 6000
+  },
+  "dsc6": {
+    "resource": "doj.kr",
+    "id": "dsc6",
+    "event": "DOJ Starter Contest 6",
+    "href": "https://doj.kr/ja/contests/dsc6",
+    "start": "2026-12-23T01:00:00+00:00",
+    "end": "2026-12-30T01:00:00+00:00",
+    "duration": 3600
   }
 }
