@@ -1,5 +1,5 @@
 export type ContestHistorySite = {
-  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj' | 'uoj' | 'nowcoder' | 'tlx' | 'doj' | 'samcoding';
+  id: 'atcoder' | 'codeforces' | 'dmoj' | 'eolymp' | 'shareoj' | 'uoj' | 'nowcoder' | 'tlx' | 'doj' | 'samcoding' | 'kep';
   name: string;
   coverage: string;
   handlePattern: RegExp;
@@ -104,5 +104,14 @@ export const contestHistorySites: ContestHistorySite[] = [
     handleHelp: 'SamCoding の公開プロフィールにあるユーザー名を入力してください。',
     profileUrl: (handle) => `https://samcoding.uz/profile/${encodeURIComponent(handle)}`,
     contestUrl: (id) => `https://samcoding.uz/contests/${encodeURIComponent(id)}`,
+  },
+  {
+    id: 'kep',
+    name: 'KEP.uz',
+    coverage: 'KEP.uz の公開レート履歴に載る競技プログラミング大会一覧',
+    handlePattern: /^(?!\.\.?$)[A-Za-z0-9_.-]{1,64}$/,
+    handleHelp: 'KEP.uz の公開プロフィールにあるユーザー名を入力してください。',
+    profileUrl: (handle) => `https://kep.uz/users/${encodeURIComponent(handle)}#ratings`,
+    contestUrl: (id) => `https://kep.uz/contests/${encodeURIComponent(id)}`,
   },
 ];

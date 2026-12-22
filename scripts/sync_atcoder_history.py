@@ -494,6 +494,40 @@ class SamCoding(PublicHistorySource):
         return list(contests.values())
 
 
+class KEP(PublicHistorySource):
+    handle_pattern = re.compile(r"(?!\.\.?$)[A-Za-z0-9_.-]{1,64}")
+    lowercase_handle = False
+
+    def __init__(self):
+        super().__init__("https://kep.uz")
+        path = Path(__file__).resolve().parents[1] / "data/contest/kep.json"
+        with path.open(encoding="utf-8") as source:
+            self.start_times = {key: contest["start"] for key, contest in json.load(source).items()}
+
+    def history(self, handle):
+        path = f"/api/contests-rating/{quote(handle, safe='')}/rating-changes/"
+        rows = json.loads(self.read_public(path))
+        if not isinstance(rows, list):
+            raise ValueError("KEP.uz の公開レート履歴の形式が不正です")
+        contests = {}
+        for row in rows:
+            contest_id = row["contestId"]
+            if type(contest_id) is not int or contest_id <= 0:
+                raise ValueError("KEP.uz の大会IDが不正です")
+            key = str(contest_id)
+            if key not in self.start_times:
+                detail = json.loads(self.read_public(f"/api/contests/{key}/"))
+                if detail["categoryTitle"] != "CompetitiveProgramming":
+                    self.start_times[key] = None
+                else:
+                    entry = contest_entry(key, row["contestTitle"], detail["startTime"])
+                    self.start_times[key] = entry["started_at"]
+            started_at = self.start_times[key]
+            if started_at is not None:
+                contests[key] = contest_entry(key, row["contestTitle"], started_at)
+        return list(contests.values())
+
+
 CONTEST_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -518,6 +552,7 @@ SOURCES = {
     "tlx": TLX,
     "doj": DOJ,
     "samcoding": SamCoding,
+    "kep": KEP,
 }
 
 

@@ -134,3 +134,9 @@ ShareOJ 側で履歴を非公開にした場合は、次回の更新でプロフ
 [SamCoding 対応の SQL](supabase/migrations/20261222006000_samcoding_history.sql) を追加で適用します。
 `/me` で SamCoding のユーザー名を登録すると、公開レート履歴に載る Rated 大会を取り込みます。
 手動確認には `python3 scripts/sync_atcoder_history.py --site samcoding --handle <ユーザー名>` を使います。
+
+### KEP.uz の Rated 参加履歴
+
+[KEP.uz 対応の SQL](supabase/migrations/20261222007000_kep_history.sql) を追加で適用します。
+`/me` で KEP.uz のユーザー名を登録すると、公開レート履歴に載る競技プログラミング大会を取り込みます。
+手動確認には `python3 scripts/sync_atcoder_history.py --site kep --handle <ユーザー名>` を使います。
