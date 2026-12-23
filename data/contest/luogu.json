@@ -3085,5 +3085,14 @@
     "start": "2026-12-26T02:00:00+00:00",
     "end": "2026-12-26T07:00:00+00:00",
     "duration": 18000
+  },
+  "354312": {
+    "resource": "luogu.com.cn",
+    "id": "354312",
+    "event": "【LGR-329-Div.3】洛谷基础赛 #44 & lnOI Round 2",
+    "href": "https://www.luogu.com.cn/contest/354312",
+    "start": "2027-01-31T06:00:00+00:00",
+    "end": "2027-01-31T09:30:00+00:00",
+    "duration": 12600
   }
 }
