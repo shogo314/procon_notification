@@ -619,5 +619,23 @@
     "start": "2026-12-23T01:00:00+00:00",
     "end": "2026-12-30T01:00:00+00:00",
     "duration": 3600
+  },
+  "bcd23": {
+    "resource": "doj.kr",
+    "id": "bcd23",
+    "event": "DOJ Beginner Contest 23",
+    "href": "https://doj.kr/ja/contests/bcd23",
+    "start": "2026-12-27T01:00:00+00:00",
+    "end": "2027-01-03T01:00:00+00:00",
+    "duration": 6000
+  },
+  "dsc7": {
+    "resource": "doj.kr",
+    "id": "dsc7",
+    "event": "DOJ Starter Contest 7",
+    "href": "https://doj.kr/ja/contests/dsc7",
+    "start": "2026-12-30T01:00:00+00:00",
+    "end": "2027-01-06T01:00:00+00:00",
+    "duration": 3600
   }
 }

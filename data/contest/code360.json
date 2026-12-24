@@ -169,5 +169,14 @@
     "start": "2027-01-06T15:30:00+00:00",
     "end": "2027-01-06T17:01:00+00:00",
     "duration": 5460
+  },
+  "weekly-contest-263": {
+    "resource": "naukri.com/code360",
+    "id": "weekly-contest-263",
+    "event": "Weekly Contest 263",
+    "href": "https://www.naukri.com/code360/contests/weekly-contest-263",
+    "start": "2026-12-31T15:01:00+00:00",
+    "end": "2026-12-31T17:01:00+00:00",
+    "duration": 7200
   }
 }
