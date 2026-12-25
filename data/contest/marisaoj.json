@@ -7,5 +7,14 @@
     "start": "2025-12-20T13:00:00+00:00",
     "end": "2025-12-20T16:00:00+00:00",
     "duration": 10800
+  },
+  "959": {
+    "resource": "marisaoj.com",
+    "id": "959",
+    "event": "MarisaOJ Contest - Round #5",
+    "href": "https://marisaoj.com/mashup/959",
+    "start": "2026-12-27T14:00:00+00:00",
+    "end": "2026-12-27T16:00:00+00:00",
+    "duration": 7200
   }
 }

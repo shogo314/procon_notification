@@ -159,3 +159,20 @@ ShareOJ 側で履歴を非公開にした場合は、次回の更新でプロフ
 [CodeAny 対応の SQL](supabase/migrations/20261222010000_codeany_history.sql) を追加で適用します。
 `/me` で CodeAny のユーザー名を登録すると、公開プロフィールのレート履歴に載る Rated 大会を取り込みます。
 手動確認には `python3 scripts/sync_atcoder_history.py --site codeany --handle <ユーザー名>` を使います。
+
+### MarisaOJ のブラウザ取得
+
+GUI が使える環境で初回に次の2行を実行します。
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+```
+
+`python3 survey.py --marisaoj-browser` で MarisaOJ だけを更新します。
+確認画面が出たら5分以内に手動で進めてください。一覧が表示されると自動で読み取り、ブラウザを閉じます。
+専用プロファイルは `$XDG_DATA_HOME/procon_notification/marisaoj`（既定では
+`~/.local/share/procon_notification/marisaoj`）に保存します。
+
+確認画面が続く場合は普段のブラウザで公式一覧を HTML として保存し、
+`python3 survey.py --marisaoj-html ~/Downloads/competitions.html` で取り込めます。
