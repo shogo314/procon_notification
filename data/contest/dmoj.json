@@ -79,5 +79,14 @@
     "start": "2026-12-12T01:00:00+00:00",
     "end": "2026-12-13T01:00:00+00:00",
     "duration": 86400
+  },
+  "bsspc26": {
+    "resource": "dmoj.ca",
+    "id": "bsspc26",
+    "event": "BSSPC 2026",
+    "href": "https://dmoj.ca/contest/bsspc26",
+    "start": "2026-12-28T05:00:00+00:00",
+    "end": "2027-01-13T05:00:00+00:00",
+    "duration": 10800
   }
 }

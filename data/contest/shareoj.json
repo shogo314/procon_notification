@@ -142,5 +142,14 @@
     "start": "2026-12-25T12:00:00+00:00",
     "end": "2026-12-25T14:00:00+00:00",
     "duration": 7200
+  },
+  "e3e21d8a-2052-4f72-bb2c-ebad8238b820": {
+    "resource": "share-oj.net",
+    "id": "e3e21d8a-2052-4f72-bb2c-ebad8238b820",
+    "event": "名優杯",
+    "href": "https://www.share-oj.net/contests/e3e21d8a-2052-4f72-bb2c-ebad8238b820",
+    "start": "2027-02-14T04:00:00+00:00",
+    "end": "2027-02-14T09:00:00+00:00",
+    "duration": 18000
   }
 }
