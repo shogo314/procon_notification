@@ -1834,5 +1834,14 @@
     "start": "2027-01-08T11:00:00+00:00",
     "end": "2027-01-08T13:00:00+00:00",
     "duration": 7200
+  },
+  "146425": {
+    "resource": "ac.nowcoder.com",
+    "id": "146425",
+    "event": "牛客周赛 Round 178",
+    "href": "https://ac.nowcoder.com/acm/contest/146425",
+    "start": "2027-01-10T11:00:00+00:00",
+    "end": "2027-01-10T13:00:00+00:00",
+    "duration": 7200
   }
 }
