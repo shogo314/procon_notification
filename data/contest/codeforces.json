@@ -1550,7 +1550,7 @@
   "2307": {
     "resource": "codeforces.com",
     "id": "2307",
-    "event": "Codeforces Round (Div. 2)",
+    "event": "Codeforces Round 1145 (Div. 2)",
     "href": "https://codeforces.com/contests/2307",
     "start": "2027-01-07T14:35:00+00:00",
     "end": "2027-01-07T16:35:00+00:00",
@@ -1564,5 +1564,14 @@
     "start": "2027-01-05T14:35:00+00:00",
     "end": "2027-01-05T17:35:00+00:00",
     "duration": 10800
+  },
+  "2308": {
+    "resource": "codeforces.com",
+    "id": "2308",
+    "event": "Educational Codeforces Round 198 (Rated for Div. 2)",
+    "href": "https://codeforces.com/contests/2308",
+    "start": "2027-01-12T14:35:00+00:00",
+    "end": "2027-01-12T16:35:00+00:00",
+    "duration": 7200
   }
 }

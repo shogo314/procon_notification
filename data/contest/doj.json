@@ -646,5 +646,14 @@
     "start": "2026-12-30T09:00:00+00:00",
     "end": "2026-12-30T12:00:00+00:00",
     "duration": 10800
+  },
+  "dc13": {
+    "resource": "doj.kr",
+    "id": "dc13",
+    "event": "DOJ Contest 13",
+    "href": "https://doj.kr/ja/contests/dc13",
+    "start": "2027-01-03T03:00:00+00:00",
+    "end": "2027-01-10T03:00:00+00:00",
+    "duration": 10800
   }
 }
