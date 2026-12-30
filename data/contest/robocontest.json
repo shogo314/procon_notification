@@ -79,5 +79,14 @@
     "start": "2027-01-04T14:30:00+00:00",
     "end": "2027-01-04T17:00:00+00:00",
     "duration": 9000
+  },
+  "4293": {
+    "resource": "robocontest.uz",
+    "id": "4293",
+    "event": "“ToshTech” texnika universiteti sport dasturlaş musobaqasi: saralaş bosqiçi",
+    "href": "https://robocontest.uz/contests/4293",
+    "start": "2027-01-28T14:00:00+00:00",
+    "end": "2027-01-28T17:00:00+00:00",
+    "duration": 10800
   }
 }
