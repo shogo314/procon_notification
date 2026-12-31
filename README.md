@@ -176,3 +176,10 @@ python3 -m playwright install chromium
 
 確認画面が続く場合は普段のブラウザで公式一覧を HTML として保存し、
 `python3 survey.py --marisaoj-html ~/Downloads/competitions.html` で取り込めます。
+
+### CodeArena
+
+定期実行するユーザーで初回のみ `python3 scripts/check_codearena.py --setup` を実行します。
+認証情報は `~/.config/procon_notification/codearena.json` に平文で保存されます（権限 0600）。
+設定ファイルがあると通常の `python3 survey.py` が毎回ログインして大会一覧を取得します。
+単独確認には `python3 scripts/check_codearena.py` を使います。
