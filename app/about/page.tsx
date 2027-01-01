@@ -22,7 +22,6 @@ export default function AboutPage() {
                 <li><a href="https://robocontest.uz/contests" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">RoboContest</a></li>
                 <li><a href="https://usaco.org/index.php?page=details" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">USACO</a></li>
                 <li><a href="https://samcoding.uz/" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">SamCoding</a></li>
-                <li><a href="https://codearena.uz/contests/" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">CodeArena</a></li>
                 <li><a href="https://www.share-oj.net/" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">ShareOJ</a></li>
                 <li><a href="https://kcs.miz-miz.biz/" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">KCS（Kagamiz Contest System）</a></li>
                 <li><a href="https://www.naukri.com/code360/" className="text-blue-600 underline" target="_blank" rel="noopener noreferrer">Code 360 by Coding Ninjas</a></li>

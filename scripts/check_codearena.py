@@ -1,4 +1,4 @@
-"""CodeArena の定期取得前に、保存した認証情報で一覧を確認する。"""
+"""保存した認証情報で CodeArena の大会一覧を手動確認する。"""
 
 import argparse
 import getpass

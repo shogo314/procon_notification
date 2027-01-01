@@ -179,7 +179,7 @@ python3 -m playwright install chromium
 
 ### CodeArena
 
-定期実行するユーザーで初回のみ `python3 scripts/check_codearena.py --setup` を実行します。
+参加に教師の承認が必要なため、CodeArena は定期取得の対象外です。
+手動で確認する場合は初回のみ `python3 scripts/check_codearena.py --setup` を実行します。
 認証情報は `~/.config/procon_notification/codearena.json` に平文で保存されます（権限 0600）。
-設定ファイルがあると通常の `python3 survey.py` が毎回ログインして大会一覧を取得します。
 単独確認には `python3 scripts/check_codearena.py` を使います。
